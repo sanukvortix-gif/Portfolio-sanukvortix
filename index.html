@@ -60,24 +60,106 @@
       z-index: 999;
     }
 
-    /* Animations */
-    @keyframes floatCard {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
+    /* Welcome / Replacement Notice Card on Page Open */
+    .welcome-notice {
+      position: fixed;
+      top: 90px;
+      right: 20px;
+      z-index: 880;
+      width: min(390px, calc(100vw - 40px));
+      background: linear-gradient(155deg, rgba(13, 29, 56, 0.97), rgba(5, 13, 28, 0.98));
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(14px);
+      transform: translateY(0);
+      opacity: 1;
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
+    .welcome-notice.hidden {
+      opacity: 0;
+      transform: translateY(-14px);
+      pointer-events: none;
+    }
+
+    .notice-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .notice-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: #38bdf8;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .notice-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .notice-close:hover {
+      background: rgba(56, 189, 248, 0.25);
+      color: #ffffff;
+    }
+
+    .notice-msg {
+      font-size: 14px;
+      color: #e2e8f0;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .notice-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .notice-link {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    /* Animations */
     @keyframes pulseGreen {
       0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
       50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
     }
 
     @keyframes fadeUpIn {
-      from { opacity: 0; transform: translateY(22px); }
+      from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .anim-up {
-      animation: fadeUpIn 0.75s ease forwards;
+      animation: fadeUpIn 0.7s ease forwards;
     }
 
     /* Buttons */
@@ -110,13 +192,13 @@
     }
 
     .btn-dark {
-      background: rgba(15, 28, 53, 0.85);
+      background: rgba(15, 28, 53, 0.88);
       color: #ffffff;
-      border: 1px solid rgba(56, 189, 248, 0.42);
+      border: 1px solid rgba(56, 189, 248, 0.45);
     }
 
     .btn-dark:hover {
-      background: rgba(14, 165, 233, 0.18);
+      background: rgba(14, 165, 233, 0.22);
       border-color: #38bdf8;
     }
 
@@ -135,7 +217,7 @@
       position: sticky;
       top: 0;
       z-index: 500;
-      background: rgba(4, 9, 20, 0.9);
+      background: rgba(4, 9, 20, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(56, 189, 248, 0.18);
     }
@@ -188,7 +270,7 @@
     nav.menu-list {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
       flex-wrap: wrap;
     }
 
@@ -217,16 +299,36 @@
       cursor: pointer;
     }
 
-    /* Hero Section */
-    .hero {
-      padding: 64px 0 54px;
+    /* Full-Width Hero Section */
+    .full-hero {
+      position: relative;
+      width: 100%;
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.95fr;
-      gap: 42px;
-      align-items: center;
+    .full-hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .full-hero-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 76px 0;
+      background: linear-gradient(95deg, rgba(4, 9, 20, 0.94) 0%, rgba(4, 9, 20, 0.80) 58%, rgba(4, 9, 20, 0.45) 100%);
+    }
+
+    .hero-content {
+      max-width: 720px;
     }
 
     .status-pill {
@@ -235,8 +337,8 @@
       gap: 9px;
       padding: 7px 15px;
       border-radius: 999px;
-      background: rgba(15, 28, 53, 0.9);
-      border: 1px solid rgba(56, 189, 248, 0.32);
+      background: rgba(15, 28, 53, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.38);
       font-size: 12px;
       font-weight: 800;
       letter-spacing: 1.2px;
@@ -252,23 +354,23 @@
       animation: pulseGreen 2s infinite;
     }
 
-    .hero h1 {
-      font-size: clamp(34px, 5vw, 58px);
+    .full-hero h1 {
+      font-size: clamp(34px, 5.2vw, 60px);
       font-weight: 900;
-      line-height: 1.1;
+      line-height: 1.09;
       text-transform: uppercase;
       color: #ffffff;
       margin-bottom: 18px;
     }
 
-    .hero h1 span {
+    .full-hero h1 span {
       color: #38bdf8;
     }
 
-    .hero p.lead {
+    .full-hero p.lead {
       font-size: 17px;
-      color: #cbd5e1;
-      max-width: 560px;
+      color: #dbeafe;
+      max-width: 600px;
       margin-bottom: 26px;
     }
 
@@ -276,96 +378,33 @@
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 30px;
+      margin-bottom: 32px;
     }
 
     .hero-stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(3, max-content);
+      gap: 34px;
       padding-top: 22px;
-      border-top: 1px solid rgba(56, 189, 248, 0.18);
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
     }
 
     .stat-box strong {
       display: block;
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 900;
       color: #38bdf8;
     }
 
     .stat-box span {
       font-size: 13px;
-      color: #94a3b8;
-    }
-
-    /* Hero Right Showcase Card */
-    .hero-card {
-      background: linear-gradient(155deg, #102342, #071122);
-      border: 1.5px solid rgba(56, 189, 248, 0.42);
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
-      animation: floatCard 6s ease-in-out infinite;
-    }
-
-    .card-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      font-size: 12px;
-      color: #94a3b8;
-    }
-
-    .dots span {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      margin-right: 5px;
-    }
-
-    .dots span:nth-child(1) { background: #ef4444; }
-    .dots span:nth-child(2) { background: #f59e0b; }
-    .dots span:nth-child(3) { background: #10b981; }
-
-    .screen-box {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      height: 290px;
-      background: #050c19;
-    }
-
-    .screen-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.78;
-    }
-
-    .screen-caption {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(100deg, rgba(4, 9, 20, 0.92), rgba(4, 9, 20, 0.35));
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .screen-caption h3 {
-      font-size: 24px;
-      color: #ffffff;
-      margin: 8px 0 14px;
+      color: #cbd5e1;
     }
 
     /* Feature Strip */
     .feature-strip {
-      border-top: 1px solid rgba(56, 189, 248, 0.16);
       border-bottom: 1px solid rgba(56, 189, 248, 0.16);
-      background: rgba(7, 16, 33, 0.85);
+      background: rgba(7, 16, 33, 0.9);
       padding: 18px 0;
     }
 
@@ -421,7 +460,7 @@
       font-size: 15px;
     }
 
-    /* About & Empty Device Photo Upload Slot */
+    /* About & Full Photo Frame (my-photo.jpg) */
     .about-grid {
       display: grid;
       grid-template-columns: 0.95fr 1.15fr;
@@ -429,108 +468,32 @@
       align-items: center;
     }
 
-    .photo-upload-frame {
-      position: relative;
+    .full-photo-frame {
       border-radius: 22px;
       padding: 10px;
-      background: linear-gradient(145deg, rgba(56, 189, 248, 0.38), rgba(13, 27, 50, 0.92));
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.42), rgba(13, 27, 50, 0.92));
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
     }
 
-    .empty-photo-slot {
+    .full-photo-box {
       width: 100%;
-      height: 380px;
+      min-height: 360px;
+      max-height: 490px;
       border-radius: 16px;
       background: #060e1d;
-      border: 2.5px dashed rgba(56, 189, 248, 0.52);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 24px;
-      cursor: pointer;
-      position: relative;
       overflow: hidden;
-      transition: border-color 0.25s ease, background 0.25s ease;
     }
 
-    .empty-photo-slot:hover {
-      border-color: #38bdf8;
-      background: #09162d;
-    }
-
-    .upload-placeholder {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      z-index: 2;
-    }
-
-    .upload-circle {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: rgba(14, 165, 233, 0.16);
-      border: 1.5px solid #38bdf8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      color: #38bdf8;
-    }
-
-    .upload-placeholder strong {
-      font-size: 17px;
-      color: #ffffff;
-    }
-
-    .upload-placeholder span {
-      font-size: 13px;
-      color: #94a3b8;
-      max-width: 260px;
-    }
-
-    #sanukUploadedImg {
-      position: absolute;
-      inset: 0;
+    #sanukFullPhoto {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-      z-index: 3;
-    }
-
-    .photo-controls {
-      display: none;
-      position: absolute;
-      bottom: 20px;
-      left: 20px;
-      right: 20px;
-      z-index: 4;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .photo-controls.active {
-      display: flex;
-    }
-
-    .photo-ctrl-btn {
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: rgba(4, 9, 20, 0.88);
-      color: #ffffff;
-      border: 1px solid rgba(56, 189, 248, 0.55);
-      cursor: pointer;
-    }
-
-    .photo-ctrl-btn.remove {
-      border-color: rgba(248, 113, 113, 0.65);
-      color: #fca5a5;
+      height: auto;
+      max-height: 490px;
+      object-fit: contain;
+      display: block;
     }
 
     .about-text h2 {
@@ -618,7 +581,7 @@
       border-color: #38bdf8;
     }
 
-    /* Projects Grid (All 6 Live Demo Links with Matching Photos) */
+    /* Projects Grid (All 6 Live Demo Links) */
     .proj-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -702,7 +665,7 @@
     .proj-body p {
       font-size: 14px;
       color: #94a3b8;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .proj-url {
@@ -751,6 +714,101 @@
       color: #ffffff;
     }
 
+    /* Quick Links Bar for All 6 Individual Demos */
+    .quick-links-box {
+      margin-top: 34px;
+      background: #0a162b;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .quick-links-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #38bdf8;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 14px;
+    }
+
+    .quick-links-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 18px;
+    }
+
+    .quick-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #050c19;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      font-size: 13px;
+    }
+
+    .quick-link-row a {
+      color: #38bdf8;
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    .quick-link-row a:hover {
+      text-decoration: underline;
+    }
+
+    /* Customer Reviews */
+    .rev-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .rev-card {
+      background: #0d1b32;
+      border: 1.5px solid rgba(56, 189, 248, 0.24);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .rev-stars {
+      color: #fbbf24;
+      font-size: 15px;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .rev-quote {
+      font-size: 15px;
+      color: #e2e8f0;
+      line-height: 1.65;
+    }
+
+    .rev-author {
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+      padding-top: 12px;
+    }
+
+    .rev-author strong {
+      display: block;
+      font-size: 15px;
+      color: #ffffff;
+    }
+
+    .rev-author span {
+      font-size: 12px;
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
     /* Skills Pills */
     .skills-box {
       display: flex;
@@ -767,115 +825,6 @@
       font-weight: 700;
       font-size: 14px;
       color: #f8fafc;
-    }
-
-    /* Interactive Price Calculator */
-    .calc-box {
-      background: #0d1b32;
-      border: 1.5px solid rgba(56, 189, 248, 0.35);
-      border-radius: 22px;
-      padding: 32px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.85fr;
-      gap: 32px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
-    }
-
-    .calc-label {
-      display: block;
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: #38bdf8;
-      letter-spacing: 0.8px;
-      margin-bottom: 12px;
-    }
-
-    .tier-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    .tier-btn {
-      padding: 10px 16px;
-      border-radius: 999px;
-      background: #060e1d;
-      color: #cbd5e1;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tier-btn.active {
-      background: #0ea5e9;
-      color: #ffffff;
-      border-color: #38bdf8;
-    }
-
-    .feat-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .feat-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #060e1d;
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .feat-item input {
-      accent-color: #38bdf8;
-      width: 16px;
-      height: 16px;
-    }
-
-    .feat-item span.amt {
-      color: #fbbf24;
-      font-weight: 800;
-      font-size: 13px;
-    }
-
-    .quote-summary {
-      background: #040914;
-      border: 1.5px solid #38bdf8;
-      border-radius: 18px;
-      padding: 24px;
-    }
-
-    .quote-big {
-      font-size: 36px;
-      font-weight: 900;
-      color: #38bdf8;
-      margin: 8px 0 4px;
-    }
-
-    .quote-lines {
-      list-style: none;
-      margin: 16px 0 20px;
-      padding: 14px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      display: grid;
-      gap: 10px;
-      font-size: 14px;
-    }
-
-    .quote-lines li {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
     }
 
     /* Process Steps */
@@ -1028,19 +977,19 @@
 
     /* Mobile Responsive */
     @media (max-width: 1024px) {
-      .hero-grid,
       .about-grid,
-      .calc-box,
       .contact-panel {
         grid-template-columns: 1fr;
       }
 
       .srv-grid,
-      .proc-grid {
+      .proc-grid,
+      .rev-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .proj-grid {
+      .proj-grid,
+      .quick-links-list {
         grid-template-columns: repeat(2, 1fr);
       }
     }
@@ -1068,6 +1017,11 @@
         display: flex;
       }
 
+      .hero-stats {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
       .strip-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -1079,7 +1033,8 @@
       .srv-grid,
       .proj-grid,
       .proc-grid,
-      .feat-grid,
+      .rev-grid,
+      .quick-links-list,
       .form-two {
         grid-template-columns: 1fr;
       }
@@ -1089,6 +1044,21 @@
 <body>
 
   <div id="topProgress"></div>
+
+  <!-- SITE OPEN NOTICE CARD (REPLACEMENT SITE MESSAGE) -->
+  <aside class="welcome-notice" id="welcomeNotice" role="status" aria-live="polite">
+    <div class="notice-top">
+      <span class="notice-badge">✦ Interim Edition</span>
+      <button type="button" class="notice-close" id="closeNoticeBtn" aria-label="Close notice">✕</button>
+    </div>
+    <p class="notice-msg">
+      නිවැරදිම වෙබ්සයිට් එක තාම develop වෙන ගමන් තියෙන හින්දා ආදේශකයක් ලෙස මෙය භාවිතා කරයි.
+    </p>
+    <div class="notice-foot">
+      <span>SANUK VORTIX Studio</span>
+      <a href="#projects" class="notice-link" id="noticeJumpDemos">View 6 Demos →</a>
+    </div>
+  </aside>
 
   <!-- HEADER -->
   <header class="site-nav">
@@ -1108,7 +1078,7 @@
         <a href="#about" class="nav-item">About</a>
         <a href="#services" class="nav-item">Services</a>
         <a href="#projects" class="nav-item">Projects (6)</a>
-        <a href="#pricing" class="nav-item">Pricing</a>
+        <a href="#reviews" class="nav-item">Reviews</a>
         <a href="#process" class="nav-item">Process</a>
         <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20to%20start%20a%20website%20project!" target="_blank" rel="noopener" class="btn btn-blue" style="padding: 10px 18px; font-size: 14px;">
           Let's Talk →
@@ -1117,63 +1087,49 @@
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="hero anim-up" id="home">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="status-pill">
-          <span class="status-dot"></span>
-          <span>AVAILABLE FOR PROJECTS</span>
-        </div>
-
-        <h1>
-          I DESIGN &amp; BUILD DIGITAL EXPERIENCES THAT <span>GROW</span> BUSINESSES.
-        </h1>
-
-        <p class="lead">
-          Modern, responsive, and high-performance websites crafted by <strong>Sanuk Dilneth</strong> under <strong>SANUK VORTIX</strong> to make your brand stand out and attract real clients.
-        </p>
-
-        <div class="hero-btns">
-          <a href="#projects" class="btn btn-blue">View My Work →</a>
-          <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20let%27s%20talk%20about%20a%20website!" target="_blank" rel="noopener" class="btn btn-dark">
-            💬 Let's Talk on WhatsApp
-          </a>
-        </div>
-
-        <div class="hero-stats">
-          <div class="stat-box">
-            <strong>6 Live</strong>
-            <span>Working Web Projects</span>
+  <!-- FULL-WIDTH HERO SECTION -->
+  <section class="full-hero anim-up" id="home">
+    <img
+      src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&amp;fit=crop&amp;w=1600&amp;q=85"
+      alt="Full width web design and development studio display"
+      class="full-hero-bg"
+    />
+    <div class="full-hero-overlay">
+      <div class="wrap">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>AVAILABLE FOR PROJECTS</span>
           </div>
-          <div class="stat-box">
-            <strong>100%</strong>
-            <span>Mobile &amp; PC Responsive</span>
-          </div>
-          <div class="stat-box">
-            <strong>WhatsApp</strong>
-            <span>+94 70 230 5538</span>
-          </div>
-        </div>
-      </div>
 
-      <div class="hero-card">
-        <div class="card-top-bar">
-          <div class="dots"><span></span><span></span><span></span></div>
-          <span>SANUK VORTIX STUDIO</span>
-          <span>LIVE</span>
-        </div>
-        <div class="screen-box">
-          <img
-            src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=1100&amp;q=80"
-            alt="Web design and coding workspace on laptop"
-          />
-          <div class="screen-caption">
-            <span style="font-size: 12px; font-weight: 800; color: #38bdf8; letter-spacing: 1px;">SANUK DILNETH</span>
-            <h3>Build Your Dream Business Online</h3>
-            <a href="#pricing" class="btn btn-blue" style="width: fit-content; padding: 9px 18px; font-size: 13px;">
-              Estimate Website Cost →
+          <h1>
+            I DESIGN &amp; BUILD DIGITAL EXPERIENCES THAT <span>GROW</span> BUSINESSES.
+          </h1>
+
+          <p class="lead">
+            Modern, responsive, and high-performance websites crafted by <strong>Sanuk Dilneth</strong> under <strong>SANUK VORTIX</strong> to make your brand stand out and attract real clients.
+          </p>
+
+          <div class="hero-btns">
+            <a href="#projects" class="btn btn-blue">Explore 6 Live Demos →</a>
+            <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20let%27s%20talk%20about%20a%20website!" target="_blank" rel="noopener" class="btn btn-dark">
+              💬 Let's Talk on WhatsApp
             </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <strong>6 Live</strong>
+              <span>Working Demo Sites</span>
+            </div>
+            <div class="stat-box">
+              <strong>100%</strong>
+              <span>Mobile &amp; Desktop Ready</span>
+            </div>
+            <div class="stat-box">
+              <strong>WhatsApp</strong>
+              <span>+94 70 230 5538</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1191,25 +1147,12 @@
     </div>
   </div>
 
-  <!-- ABOUT (WITH EMPTY DEVICE PHOTO UPLOAD SLOT FOR SANUK) -->
+  <!-- ABOUT (FULL PHOTO FROM GITHUB REPO: my-photo.jpg) -->
   <section class="sec" id="about">
     <div class="wrap about-grid">
-      <div class="photo-upload-frame">
-        <div class="empty-photo-slot" id="photoDropZone" title="Click to upload your photo from this device">
-          <input type="file" id="sanukPhotoInput" accept="image/*" style="display: none;" />
-
-          <div class="upload-placeholder" id="uploadPlaceholder">
-            <div class="upload-circle">📷</div>
-            <strong>Upload Your Photo</strong>
-            <span>මෙතන click කරලා ඔයාගේ device එකෙන් ඔයාගේ photo එකක් තෝරන්න</span>
-          </div>
-
-          <img id="sanukUploadedImg" alt="Sanuk Dilneth Photo" />
-
-          <div class="photo-controls" id="photoControls">
-            <button type="button" class="photo-ctrl-btn" id="changePhotoBtn">Change Photo</button>
-            <button type="button" class="photo-ctrl-btn remove" id="removePhotoBtn">Remove</button>
-          </div>
+      <div class="full-photo-frame">
+        <div class="full-photo-box">
+          <img id="sanukFullPhoto" src="my-photo.jpg?v=1" alt="Sanuk Dilneth" />
         </div>
       </div>
 
@@ -1260,13 +1203,13 @@
     </div>
   </section>
 
-  <!-- ALL 6 LIVE DEMO PROJECTS (WITH ACCURATE MATCHING IMAGES) -->
+  <!-- ALL 6 LIVE DEMO PROJECTS (INDIVIDUAL CARDS + DIRECT LINK LIST) -->
   <section class="sec" id="projects">
     <div class="wrap">
       <div class="sec-head">
         <span class="tag-label">My Work</span>
-        <h2>Featured <span style="color:#38bdf8;">Projects</span> (All 6 Live Links)</h2>
-        <p>Click "Open Live Site" to view each project directly or "WhatsApp Order" to message Sanuk.</p>
+        <h2>Featured <span style="color:#38bdf8;">Projects</span> (6 Individual Demos)</h2>
+        <p>Each demo has its own direct link below. Open any live demo or order a similar build via WhatsApp.</p>
       </div>
 
       <div class="filter-bar">
@@ -1277,123 +1220,206 @@
       </div>
 
       <div class="proj-grid">
-        <!-- 1. Tourism (Sigiriya / Sri Lanka Tropical Resort & Nature) -->
+        <!-- 1. Tourism -->
         <div class="proj-card" data-cat="food-travel">
           <div class="proj-img">
-            <img src="https://images.unsplash.com/photo-1588598198321-9735fd52455b?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Sri Lanka Sigiriya Rock Fortress and Tropical Tourism" />
+            <img src="https://images.unsplash.com/photo-1588598198321-9735fd52455b?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Sri Lanka Tourism Destination" />
             <span class="proj-live">● LIVE</span>
             <span class="proj-tag">Tourism Website</span>
           </div>
           <div class="proj-body">
             <div>
-              <h3>Tourism Demo</h3>
-              <p>Sri Lanka travel packages, destination showcase, and live trip price estimator.</p>
-              <span class="proj-url">https://sanukvortix-gif.github.io/Tourism-demo/</span>
+              <h3>1. Tourism Demo</h3>
+              <p>Sri Lanka travel packages, destination showcase, and tour inquiry layout.</p>
+              <a href="https://sanukvortix-gif.github.io/Tourism-demo/" target="_blank" rel="noopener" class="proj-url">https://sanukvortix-gif.github.io/Tourism-demo/</a>
             </div>
             <div class="proj-btns">
-              <a href="https://sanukvortix-gif.github.io/Tourism-demo/" target="_blank" rel="noopener" class="mini-btn mini-live">Open Live Site ↗</a>
-              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20Tourism-demo!" target="_blank" rel="noopener" class="mini-btn mini-wa">WhatsApp Order</a>
+              <a href="https://sanukvortix-gif.github.io/Tourism-demo/" target="_blank" rel="noopener" class="mini-btn mini-live">Open Demo ↗</a>
+              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20Tourism-demo!" target="_blank" rel="noopener" class="mini-btn mini-wa">WhatsApp</a>
             </div>
           </div>
         </div>
 
-        <!-- 2. Restaurant-Demo (Fine Dining Plated Dish & Table) -->
+        <!-- 2. Restaurant-Demo -->
         <div class="proj-card" data-cat="food-travel">
           <div class="proj-img">
-            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Fine Dining Gourmet Restaurant Dish" />
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Restaurant Fine Dining Dish" />
             <span class="proj-live">● LIVE</span>
             <span class="proj-tag">Restaurant Website</span>
           </div>
           <div class="proj-body">
             <div>
-              <h3>Restaurant Demo</h3>
-              <p>Restaurant menu presentation, dining highlights, and customer booking layout.</p>
-              <span class="proj-url">https://sanukvortix-gif.github.io/Restaurant-Demo/</span>
+              <h3>2. Restaurant Demo</h3>
+              <p>Restaurant menu presentation, signature dishes, and reservation layout.</p>
+              <a href="https://sanukvortix-gif.github.io/Restaurant-Demo/" target="_blank" rel="noopener" class="proj-url">https://sanukvortix-gif.github.io/Restaurant-Demo/</a>
             </div>
             <div class="proj-btns">
-              <a href="https://sanukvortix-gif.github.io/Restaurant-Demo/" target="_blank" rel="noopener" class="mini-btn mini-live">Open Live Site ↗</a>
-              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20Restaurant-Demo!" target="_blank" rel="noopener" class="mini-btn mini-wa">WhatsApp Order</a>
+              <a href="https://sanukvortix-gif.github.io/Restaurant-Demo/" target="_blank" rel="noopener" class="mini-btn mini-live">Open Demo ↗</a>
+              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20Restaurant-Demo!" target="_blank" rel="noopener" class="mini-btn mini-wa">WhatsApp</a>
             </div>
           </div>
         </div>
 
-        <!-- 3. Salon-Demo (Luxury Hair & Beauty Salon Styling) -->
+        <!-- 3. Salon-Demo -->
         <div class="proj-card" data-cat="edu-salon">
           <div class="proj-img">
-            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Luxury Hair and Beauty Salon Interior" />
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Beauty and Hair Salon" />
             <span class="proj-live">● LIVE</span>
             <span class="proj-tag">Salon Website</span>
           </div>
           <div class="proj-body">
             <div>
-              <h3>Salon Demo</h3>
-              <p>Beauty &amp; hair salon service list, styling showcase, and appointment flow.</p>
-              <span class="proj-url">https://sanukvortix-gif.github.io/Salon-Demo/</span>
+              <h3>3. Salon Demo</h3>
+              <p>Beauty &amp; hair salon services, styling showcase, and booking flow.</p>
+              <a href="https://sanukvortix-gif.github.io/Salon-Demo/" target="_blank" rel="noopener" class="proj-url">https://sanukvortix-gif.github.io/Salon-Demo/</a>
             </div>
             <div class="proj-btns">
-              <a href="https://sanukvortix-gif.github.io/Salon-Demo/" target="_blank" rel="noopener" class="mini-btn mini-live">Open Live Site ↗</a>
-              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20Salon-Demo!" target="_blank" rel="noopener" class="mini-btn mini-wa">WhatsApp Order</a>
+              <a href="https://sanukvortix-gif.github.io/Salon-Demo/" target="_blank" rel="noopener" class="mini-btn mini-live">Open Demo ↗</a>
+              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20Salon-Demo!" target="_blank" rel="noopener" class="mini-btn mini-wa">WhatsApp</a>
             </div>
           </div>
         </div>
 
-        <!-- 4. RestaurantDemo (Modern Cafe, Burgers & Bistro Feast) -->
+        <!-- 4. RestaurantDemo -->
         <div class="proj-card" data-cat="food-travel">
           <div class="proj-img">
-            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Modern Cafe and Bistro Culinary Feast" />
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Cafe and Dining Specials" />
             <span class="proj-live">● LIVE</span>
             <span class="proj-tag">Cafe &amp; Dining</span>
           </div>
           <div class="proj-body">
             <div>
-              <h3>RestaurantDemo Edition</h3>
-              <p>Modern dining &amp; cafe landing page with dishes, specials, and inquiry actions.</p>
-              <span class="proj-url">https://sanukvortix-gif.github.io/RestaurantDemo/</span>
+              <h3>4. RestaurantDemo Edition</h3>
+              <p>Modern dining &amp; cafe landing page with specials and quick inquiries.</p>
+              <a href="https://sanukvortix-gif.github.io/RestaurantDemo/" target="_blank" rel="noopener" class="proj-url">https://sanukvortix-gif.github.io/RestaurantDemo/</a>
             </div>
             <div class="proj-btns">
-              <a href="https://sanukvortix-gif.github.io/RestaurantDemo/" target="_blank" rel="noopener" class="mini-btn mini-live">Open Live Site ↗</a>
-              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20RestaurantDemo!" target="_blank" rel="noopener" class="mini-btn mini-wa">WhatsApp Order</a>
+              <a href="https://sanukvortix-gif.github.io/RestaurantDemo/" target="_blank" rel="noopener" class="mini-btn mini-live">Open Demo ↗</a>
+              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20RestaurantDemo!" target="_blank" rel="noopener" class="mini-btn mini-wa">WhatsApp</a>
             </div>
           </div>
         </div>
 
-        <!-- 5. Schooldemo (College Campus Building & Students) -->
+        <!-- 5. Schooldemo -->
         <div class="proj-card" data-cat="edu-salon">
           <div class="proj-img">
-            <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="College and School Campus Architecture" />
+            <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="School Campus Building" />
             <span class="proj-live">● LIVE</span>
             <span class="proj-tag">School Portal</span>
           </div>
           <div class="proj-body">
             <div>
-              <h3>School Demo</h3>
+              <h3>5. School Demo</h3>
               <p>School website layout with admissions, academic sections, news, and events.</p>
-              <span class="proj-url">https://sanukvortix-gif.github.io/Schooldemo/</span>
+              <a href="https://sanukvortix-gif.github.io/Schooldemo/" target="_blank" rel="noopener" class="proj-url">https://sanukvortix-gif.github.io/Schooldemo/</a>
             </div>
             <div class="proj-btns">
-              <a href="https://sanukvortix-gif.github.io/Schooldemo/" target="_blank" rel="noopener" class="mini-btn mini-live">Open Live Site ↗</a>
-              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20Schooldemo!" target="_blank" rel="noopener" class="mini-btn mini-wa">WhatsApp Order</a>
+              <a href="https://sanukvortix-gif.github.io/Schooldemo/" target="_blank" rel="noopener" class="mini-btn mini-live">Open Demo ↗</a>
+              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20Schooldemo!" target="_blank" rel="noopener" class="mini-btn mini-wa">WhatsApp</a>
             </div>
           </div>
         </div>
 
-        <!-- 6. Computershop-demo (Custom Gaming PC Hardware & Casing) -->
+        <!-- 6. Computershop-demo -->
         <div class="proj-card" data-cat="pc">
           <div class="proj-img">
-            <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Custom PC Hardware Tower and GPU" />
+            <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Computer Shop PC Hardware" />
             <span class="proj-live">● LIVE</span>
             <span class="proj-tag">Computer Shop</span>
           </div>
           <div class="proj-body">
             <div>
-              <h3>Computer Shop Demo</h3>
-              <p>PC parts showcase, build packages, and interactive hardware selection.</p>
-              <span class="proj-url">https://sanukvortix-gif.github.io/Computershop-demo/</span>
+              <h3>6. Computer Shop Demo</h3>
+              <p>PC parts showcase, build layouts, and hardware selection interface.</p>
+              <a href="https://sanukvortix-gif.github.io/Computershop-demo/" target="_blank" rel="noopener" class="proj-url">https://sanukvortix-gif.github.io/Computershop-demo/</a>
             </div>
             <div class="proj-btns">
-              <a href="https://sanukvortix-gif.github.io/Computershop-demo/" target="_blank" rel="noopener" class="mini-btn mini-live">Open Live Site ↗</a>
-              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20Computershop-demo!" target="_blank" rel="noopener" class="mini-btn mini-wa">WhatsApp Order</a>
+              <a href="https://sanukvortix-gif.github.io/Computershop-demo/" target="_blank" rel="noopener" class="mini-btn mini-live">Open Demo ↗</a>
+              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20Computershop-demo!" target="_blank" rel="noopener" class="mini-btn mini-wa">WhatsApp</a>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Individual Direct Link Directory -->
+      <div class="quick-links-box">
+        <div class="quick-links-title">Direct Links — One by One</div>
+        <div class="quick-links-list">
+          <div class="quick-link-row">
+            <strong>Tourism Demo</strong>
+            <a href="https://sanukvortix-gif.github.io/Tourism-demo/" target="_blank" rel="noopener">Tourism-demo ↗</a>
+          </div>
+          <div class="quick-link-row">
+            <strong>Restaurant Demo</strong>
+            <a href="https://sanukvortix-gif.github.io/Restaurant-Demo/" target="_blank" rel="noopener">Restaurant-Demo ↗</a>
+          </div>
+          <div class="quick-link-row">
+            <strong>Salon Demo</strong>
+            <a href="https://sanukvortix-gif.github.io/Salon-Demo/" target="_blank" rel="noopener">Salon-Demo ↗</a>
+          </div>
+          <div class="quick-link-row">
+            <strong>Cafe &amp; Dining Demo</strong>
+            <a href="https://sanukvortix-gif.github.io/RestaurantDemo/" target="_blank" rel="noopener">RestaurantDemo ↗</a>
+          </div>
+          <div class="quick-link-row">
+            <strong>School Demo</strong>
+            <a href="https://sanukvortix-gif.github.io/Schooldemo/" target="_blank" rel="noopener">Schooldemo ↗</a>
+          </div>
+          <div class="quick-link-row">
+            <strong>Computer Shop Demo</strong>
+            <a href="https://sanukvortix-gif.github.io/Computershop-demo/" target="_blank" rel="noopener">Computershop-demo ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER REVIEWS -->
+  <section class="sec" id="reviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag-label">Client Feedback</span>
+        <h2>Customer <span style="color:#38bdf8;">Reviews</span></h2>
+        <p>What clients say about working with Sanuk Dilneth &amp; SANUK VORTIX.</p>
+      </div>
+
+      <div class="rev-grid">
+        <div class="rev-card">
+          <div>
+            <div class="rev-stars">★★★★★</div>
+            <p class="rev-quote">
+              "Sanuk understood our travel and hospitality concept quickly and created a clean, mobile-friendly layout that showcases our packages clearly."
+            </p>
+          </div>
+          <div class="rev-author">
+            <strong>Kavindu Silva</strong>
+            <span>Ceylon Horizon Tours</span>
+          </div>
+        </div>
+
+        <div class="rev-card">
+          <div>
+            <div class="rev-stars">★★★★★</div>
+            <p class="rev-quote">
+              "The visual presentation for our dining and cafe menu looks sharp on both phones and laptops, making it easy for guests to reach us."
+            </p>
+          </div>
+          <div class="rev-author">
+            <strong>Nethmi Perera</strong>
+            <span>Harbor Table Kitchen</span>
+          </div>
+        </div>
+
+        <div class="rev-card">
+          <div>
+            <div class="rev-stars">★★★★★</div>
+            <p class="rev-quote">
+              "Great attention to layout, smooth sections, and fast communication on WhatsApp throughout the design process."
+            </p>
+          </div>
+          <div class="rev-author">
+            <strong>Dinesh Fernando</strong>
+            <span>Vortex PC &amp; Hardware</span>
           </div>
         </div>
       </div>
@@ -1416,78 +1442,6 @@
         <div class="skill-pill">⚡ JavaScript</div>
         <div class="skill-pill">📈 SEO Basics</div>
         <div class="skill-pill">🚀 Web Performance</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- INTERACTIVE PRICE CALCULATOR -->
-  <section class="sec" id="pricing">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="tag-label">Live Price Calculator</span>
-        <h2>Website Package <span style="color:#38bdf8;">Estimator</span></h2>
-        <p>Select a package and add-on items to see the price update and send directly to WhatsApp.</p>
-      </div>
-
-      <div class="calc-box">
-        <div>
-          <span class="calc-label">1. Select Website Package</span>
-          <div class="tier-row" id="tierButtons">
-            <button type="button" class="tier-btn active" data-name="Landing Page" data-price="45000">Landing Page (LKR 45,000)</button>
-            <button type="button" class="tier-btn" data-name="Business / Portfolio" data-price="95000">Business / Portfolio (LKR 95,000)</button>
-            <button type="button" class="tier-btn" data-name="Custom Store / Portal" data-price="185000">Custom / Store (LKR 185,000)</button>
-          </div>
-
-          <span class="calc-label">2. Add Extra Features</span>
-          <div class="feat-grid">
-            <label class="feat-item">
-              <span style="display:flex; align-items:center; gap:8px;">
-                <input type="checkbox" class="pkg-addon" data-name="Smooth Animations" data-price="15000" checked />
-                <span>Smooth Animations</span>
-              </span>
-              <span class="amt">+15,000</span>
-            </label>
-
-            <label class="feat-item">
-              <span style="display:flex; align-items:center; gap:8px;">
-                <input type="checkbox" class="pkg-addon" data-name="WhatsApp Lead Form" data-price="10000" />
-                <span>WhatsApp Lead Form</span>
-              </span>
-              <span class="amt">+10,000</span>
-            </label>
-
-            <label class="feat-item">
-              <span style="display:flex; align-items:center; gap:8px;">
-                <input type="checkbox" class="pkg-addon" data-name="Price / Build Calculator" data-price="25000" />
-                <span>Price / Build Calculator</span>
-              </span>
-              <span class="amt">+25,000</span>
-            </label>
-
-            <label class="feat-item">
-              <span style="display:flex; align-items:center; gap:8px;">
-                <input type="checkbox" class="pkg-addon" data-name="SEO & Speed Boost" data-price="12000" />
-                <span>SEO &amp; Speed Boost</span>
-              </span>
-              <span class="amt">+12,000</span>
-            </label>
-          </div>
-        </div>
-
-        <div class="quote-summary">
-          <span style="font-size:12px; font-weight:800; color:#38bdf8; letter-spacing:1px;">ESTIMATED TOTAL</span>
-          <div class="quote-big" id="totalLkrOut">LKR 60,000</div>
-          <div style="font-size:13px; color:#94a3b8;">Direct WhatsApp Quote for +94 70 230 5538</div>
-
-          <ul class="quote-lines">
-            <li><span>Package</span><strong id="outPkg">Landing Page</strong></li>
-            <li><span>Add-Ons</span><strong id="outAddons" style="color:#38bdf8; text-align:right;">Smooth Animations</strong></li>
-          </ul>
-
-          <a href="https://wa.me/94702305538" target="_blank" rel="noopener" id="sendQuoteWa" class="btn btn-wa" style="width:100%;">
-            Send Estimate to WhatsApp →
-          </a>
-        </div>
       </div>
     </div>
   </section>
@@ -1603,7 +1557,7 @@
           <a href="#about">About</a>
           <a href="#services">Services</a>
           <a href="#projects">Projects</a>
-          <a href="#pricing">Pricing</a>
+          <a href="#reviews">Reviews</a>
           <a href="#contact">Contact</a>
         </div>
       </div>
@@ -1616,19 +1570,43 @@
   </footer>
 
   <script>
-    // 0. Fallback SVG if any image fails to load offline
+    // 0. Profile photo loader using my-photo.jpg (only Sanuk updates via GitHub repo)
+    const PHOTO_VERSION = "1"; // Change to "2", "3" whenever you replace my-photo.jpg on GitHub
+    const sanukFullPhoto = document.getElementById("sanukFullPhoto");
+    sanukFullPhoto.src = "my-photo.jpg?v=" + PHOTO_VERSION;
+
+    // Welcome / Replacement message on site open
+    const welcomeNotice = document.getElementById("welcomeNotice");
+    const closeNoticeBtn = document.getElementById("closeNoticeBtn");
+    const noticeJumpDemos = document.getElementById("noticeJumpDemos");
+
+    closeNoticeBtn.addEventListener("click", function () {
+      welcomeNotice.classList.add("hidden");
+    });
+
+    noticeJumpDemos.addEventListener("click", function () {
+      welcomeNotice.classList.add("hidden");
+    });
+
+    // Auto-hide softly after 9 seconds if untouched
+    setTimeout(function () {
+      if (welcomeNotice && !welcomeNotice.classList.contains("hidden")) {
+        welcomeNotice.classList.add("hidden");
+      }
+    }, 9000);
+
+    // Fallback SVG if an image fails to load
     const fallbackSvg =
       "data:image/svg+xml;charset=UTF-8," +
       encodeURIComponent(
         '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">' +
         '<rect width="900" height="500" fill="#0b182e"/>' +
         '<rect x="30" y="30" width="840" height="440" rx="20" fill="none" stroke="#38bdf8" stroke-width="2"/>' +
-        '<text x="450" y="250" font-family="sans-serif" font-size="30" font-weight="bold" fill="#38bdf8" text-anchor="middle">SANUK VORTIX</text>' +
+        '<text x="450" y="250" font-family="sans-serif" font-size="28" font-weight="bold" fill="#38bdf8" text-anchor="middle">SANUK VORTIX</text>' +
         '</svg>'
       );
 
     document.querySelectorAll("img").forEach(function (img) {
-      if (img.id === "sanukUploadedImg") return;
       img.addEventListener("error", function () {
         if (!this.dataset.errDone) {
           this.dataset.errDone = "1";
@@ -1637,64 +1615,7 @@
       });
     });
 
-    // 1. Device Photo Upload for "About Me" Section (with LocalStorage persistence)
-    const photoDropZone = document.getElementById("photoDropZone");
-    const sanukPhotoInput = document.getElementById("sanukPhotoInput");
-    const sanukUploadedImg = document.getElementById("sanukUploadedImg");
-    const uploadPlaceholder = document.getElementById("uploadPlaceholder");
-    const photoControls = document.getElementById("photoControls");
-    const changePhotoBtn = document.getElementById("changePhotoBtn");
-    const removePhotoBtn = document.getElementById("removePhotoBtn");
-
-    function showUploadedPhoto(dataUrl) {
-      sanukUploadedImg.src = dataUrl;
-      sanukUploadedImg.style.display = "block";
-      uploadPlaceholder.style.display = "none";
-      photoControls.classList.add("active");
-    }
-
-    function clearUploadedPhoto() {
-      sanukUploadedImg.removeAttribute("src");
-      sanukUploadedImg.style.display = "none";
-      uploadPlaceholder.style.display = "flex";
-      photoControls.classList.remove("active");
-      sanukPhotoInput.value = "";
-      try { localStorage.removeItem("sanuk_profile_photo"); } catch (e) {}
-    }
-
-    try {
-      const savedPhoto = localStorage.getItem("sanuk_profile_photo");
-      if (savedPhoto) showUploadedPhoto(savedPhoto);
-    } catch (e) {}
-
-    photoDropZone.addEventListener("click", function (e) {
-      if (e.target === removePhotoBtn) return;
-      sanukPhotoInput.click();
-    });
-
-    changePhotoBtn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      sanukPhotoInput.click();
-    });
-
-    removePhotoBtn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      clearUploadedPhoto();
-    });
-
-    sanukPhotoInput.addEventListener("change", function () {
-      const file = this.files && this.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (ev) {
-        const result = ev.target.result;
-        showUploadedPhoto(result);
-        try { localStorage.setItem("sanuk_profile_photo", result); } catch (e) {}
-      };
-      reader.readAsDataURL(file);
-    });
-
-    // 2. Progress bar
+    // 1. Progress bar
     const topProgress = document.getElementById("topProgress");
     window.addEventListener("scroll", function () {
       const h = document.documentElement.scrollHeight - window.innerHeight;
@@ -1702,7 +1623,7 @@
       topProgress.style.width = p + "%";
     });
 
-    // 3. Mobile menu
+    // 2. Mobile menu
     const burgerBtn = document.getElementById("burgerBtn");
     const menuList = document.getElementById("menuList");
     burgerBtn.addEventListener("click", function () {
@@ -1714,7 +1635,7 @@
       });
     });
 
-    // 4. Project filter
+    // 3. Project filter
     const fBtns = document.querySelectorAll(".f-btn");
     const projCards = document.querySelectorAll(".proj-card");
     fBtns.forEach(function (btn) {
@@ -1729,54 +1650,7 @@
       });
     });
 
-    // 5. Price Calculator
-    const tierButtons = document.querySelectorAll(".tier-btn");
-    const pkgAddons = document.querySelectorAll(".pkg-addon");
-    const totalLkrOut = document.getElementById("totalLkrOut");
-    const outPkg = document.getElementById("outPkg");
-    const outAddons = document.getElementById("outAddons");
-    const sendQuoteWa = document.getElementById("sendQuoteWa");
-
-    let currentPkgName = "Landing Page";
-    let currentPkgPrice = 45000;
-
-    function recalcQuote() {
-      let addSum = 0;
-      const list = [];
-      pkgAddons.forEach(function (chk) {
-        if (chk.checked) {
-          addSum += parseInt(chk.getAttribute("data-price"), 10) || 0;
-          list.push(chk.getAttribute("data-name"));
-        }
-      });
-      const total = currentPkgPrice + addSum;
-      const addonsText = list.length ? list.join(", ") : "None";
-      totalLkrOut.textContent = "LKR " + total.toLocaleString();
-      outPkg.textContent = currentPkgName;
-      outAddons.textContent = addonsText;
-
-      const msg = "Hi Sanuk! Website Quote:%0APackage: " + encodeURIComponent(currentPkgName) +
-        "%0AAdd-ons: " + encodeURIComponent(addonsText) +
-        "%0ATotal: LKR " + total.toLocaleString();
-      sendQuoteWa.href = "https://wa.me/94702305538?text=" + msg;
-    }
-
-    tierButtons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        tierButtons.forEach(function (b) { b.classList.remove("active"); });
-        btn.classList.add("active");
-        currentPkgName = btn.getAttribute("data-name");
-        currentPkgPrice = parseInt(btn.getAttribute("data-price"), 10) || 0;
-        recalcQuote();
-      });
-    });
-
-    pkgAddons.forEach(function (chk) {
-      chk.addEventListener("change", recalcQuote);
-    });
-    recalcQuote();
-
-    // 6. Form -> WhatsApp
+    // 4. Form -> WhatsApp
     document.getElementById("waForm").addEventListener("submit", function (e) {
       e.preventDefault();
       const n = document.getElementById("fName").value.trim();
