@@ -20,11 +20,11 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: #040914;
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(14, 165, 233, 0.18) 0%, transparent 40%),
-        radial-gradient(circle at 88% 28%, rgba(37, 99, 235, 0.18) 0%, transparent 42%),
-        radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.10) 0%, transparent 48%);
+        radial-gradient(circle at 12% 10%, rgba(14, 165, 233, 0.20) 0%, transparent 42%),
+        radial-gradient(circle at 88% 24%, rgba(37, 99, 235, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 50% 82%, rgba(56, 189, 248, 0.12) 0%, transparent 50%);
       color: #f8fafc;
-      line-height: 1.65;
+      line-height: 1.68;
       overflow-x: hidden;
     }
 
@@ -33,7 +33,10 @@
       text-decoration: none;
     }
 
-    button, input, select, textarea {
+    button,
+    input,
+    select,
+    textarea {
       font-family: inherit;
     }
 
@@ -46,120 +49,124 @@
       width: 100%;
       max-width: 1260px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 22px;
     }
 
-    /* Top Scroll Bar */
+    /* Top Scroll Progress Bar */
     #topProgress {
       position: fixed;
       top: 0;
       left: 0;
-      height: 3px;
+      height: 3.5px;
       width: 0%;
       background: linear-gradient(90deg, #2563eb, #38bdf8, #ffffff);
-      z-index: 999;
+      z-index: 1200;
+      transition: width 0.08s linear;
     }
 
-    /* Welcome / Replacement Notice Card on Page Open */
-    .welcome-notice {
+    /* Site Open Notice Card (Interim Replacement Message) */
+    .open-notice-card {
       position: fixed;
-      top: 90px;
-      right: 20px;
-      z-index: 880;
-      width: min(390px, calc(100vw - 40px));
-      background: linear-gradient(155deg, rgba(13, 29, 56, 0.97), rgba(5, 13, 28, 0.98));
-      border: 1.5px solid rgba(56, 189, 248, 0.55);
-      border-radius: 18px;
-      padding: 18px 18px 16px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(14px);
+      top: 92px;
+      right: 22px;
+      z-index: 950;
+      width: min(410px, calc(100vw - 44px));
+      background: linear-gradient(155deg, rgba(13, 30, 58, 0.98), rgba(5, 13, 28, 0.99));
+      border: 1.5px solid rgba(56, 189, 248, 0.58);
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(16px);
       transform: translateY(0);
       opacity: 1;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
-    .welcome-notice.hidden {
+    .open-notice-card.is-hidden {
       opacity: 0;
-      transform: translateY(-14px);
+      transform: translateY(-16px);
       pointer-events: none;
     }
 
-    .notice-top {
+    .notice-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    .notice-badge {
+    .notice-tag {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.9px;
+      letter-spacing: 1px;
       text-transform: uppercase;
       color: #38bdf8;
-      background: rgba(14, 165, 233, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 4px 10px;
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      padding: 4px 11px;
       border-radius: 999px;
     }
 
-    .notice-close {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #e2e8f0;
-      width: 28px;
-      height: 28px;
+    .notice-close-btn {
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
       font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
     }
 
-    .notice-close:hover {
-      background: rgba(56, 189, 248, 0.25);
-      color: #ffffff;
+    .notice-close-btn:hover {
+      background: rgba(56, 189, 248, 0.28);
+      transform: scale(1.06);
     }
 
-    .notice-msg {
-      font-size: 14px;
-      color: #e2e8f0;
-      line-height: 1.55;
+    .notice-copy {
+      font-size: 14.5px;
+      color: #f1f5f9;
+      line-height: 1.6;
       margin-bottom: 12px;
     }
 
-    .notice-foot {
+    .notice-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
       font-size: 12px;
       color: #94a3b8;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      padding-top: 10px;
     }
 
-    .notice-link {
+    .notice-action {
       color: #38bdf8;
-      font-weight: 700;
+      font-weight: 800;
     }
 
-    /* Animations */
-    @keyframes pulseGreen {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-      50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    /* Keyframe Animations */
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); }
+      50% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
     }
 
-    @keyframes fadeUpIn {
-      from { opacity: 0; transform: translateY(20px); }
+    @keyframes riseFade {
+      from { opacity: 0; transform: translateY(24px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .anim-up {
-      animation: fadeUpIn 0.7s ease forwards;
+    .rise-anim {
+      animation: riseFade 0.8s ease forwards;
     }
 
     /* Buttons */
@@ -174,73 +181,73 @@
       font-size: 15px;
       border: none;
       cursor: pointer;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
     }
 
     .btn:hover {
       transform: translateY(-2px);
     }
 
-    .btn-blue {
+    .btn-sky {
       background: linear-gradient(135deg, #0ea5e9, #2563eb);
       color: #ffffff;
-      box-shadow: 0 10px 25px rgba(14, 165, 233, 0.35);
+      box-shadow: 0 12px 28px rgba(14, 165, 233, 0.36);
     }
 
-    .btn-blue:hover {
-      box-shadow: 0 14px 32px rgba(14, 165, 233, 0.52);
+    .btn-sky:hover {
+      box-shadow: 0 16px 36px rgba(14, 165, 233, 0.54);
     }
 
-    .btn-dark {
-      background: rgba(15, 28, 53, 0.88);
+    .btn-glass {
+      background: rgba(15, 29, 56, 0.88);
       color: #ffffff;
       border: 1px solid rgba(56, 189, 248, 0.45);
     }
 
-    .btn-dark:hover {
+    .btn-glass:hover {
       background: rgba(14, 165, 233, 0.22);
       border-color: #38bdf8;
     }
 
-    .btn-wa {
+    .btn-emerald {
       background: linear-gradient(135deg, #16a34a, #15803d);
       color: #ffffff;
-      box-shadow: 0 10px 25px rgba(22, 163, 74, 0.35);
+      box-shadow: 0 12px 28px rgba(22, 163, 74, 0.36);
     }
 
-    .btn-wa:hover {
-      box-shadow: 0 14px 32px rgba(22, 163, 74, 0.52);
+    .btn-emerald:hover {
+      box-shadow: 0 16px 36px rgba(22, 163, 74, 0.54);
     }
 
-    /* Header / Navbar */
-    header.site-nav {
+    /* Header / Navigation */
+    header.site-header {
       position: sticky;
       top: 0;
-      z-index: 500;
+      z-index: 600;
       background: rgba(4, 9, 20, 0.92);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(56, 189, 248, 0.18);
     }
 
-    .nav-row {
+    .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 76px;
+      min-height: 78px;
       gap: 16px;
     }
 
-    .logo-box {
+    .brand-mark {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .logo-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
-      background: #0b1930;
+    .brand-monogram {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #0b1a33;
       border: 1.5px solid #38bdf8;
       display: flex;
       align-items: center;
@@ -248,50 +255,50 @@
       font-weight: 900;
       font-size: 16px;
       color: #38bdf8;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.4px;
     }
 
-    .logo-text strong {
+    .brand-titles strong {
       display: block;
       font-size: 18px;
       letter-spacing: 1px;
       color: #ffffff;
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
-    .logo-text span {
+    .brand-titles span {
       display: block;
-      font-size: 12px;
-      letter-spacing: 2px;
+      font-size: 11.5px;
+      letter-spacing: 2.2px;
       color: #38bdf8;
       font-weight: 700;
     }
 
-    nav.menu-list {
+    nav.top-nav {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 22px;
       flex-wrap: wrap;
     }
 
-    nav.menu-list a.nav-item {
+    nav.top-nav a.nav-link {
       font-size: 14px;
       font-weight: 600;
       color: #cbd5e1;
       transition: color 0.2s ease;
     }
 
-    nav.menu-list a.nav-item:hover {
+    nav.top-nav a.nav-link:hover {
       color: #38bdf8;
     }
 
-    .burger-btn {
+    .mobile-toggle {
       display: none;
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.38);
       color: #ffffff;
       font-size: 20px;
       align-items: center;
@@ -299,123 +306,128 @@
       cursor: pointer;
     }
 
-    /* Full-Width Hero Section */
-    .full-hero {
+    /* Full-Width Hero Banner */
+    .hero-banner {
       position: relative;
       width: 100%;
-      min-height: 560px;
+      min-height: 590px;
       display: flex;
       align-items: center;
       overflow: hidden;
       border-bottom: 1px solid rgba(56, 189, 248, 0.22);
     }
 
-    .full-hero-bg {
+    .hero-banner-img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      z-index: 0;
+      z-index: 1;
     }
 
-    .full-hero-overlay {
+    .hero-banner-scrim {
       position: relative;
       z-index: 2;
       width: 100%;
-      padding: 76px 0;
-      background: linear-gradient(95deg, rgba(4, 9, 20, 0.94) 0%, rgba(4, 9, 20, 0.80) 58%, rgba(4, 9, 20, 0.45) 100%);
+      padding: 84px 0;
+      background: linear-gradient(
+        95deg,
+        rgba(4, 9, 20, 0.95) 0%,
+        rgba(4, 9, 20, 0.82) 56%,
+        rgba(4, 9, 20, 0.42) 100%
+      );
     }
 
-    .hero-content {
-      max-width: 720px;
+    .hero-copy-block {
+      max-width: 740px;
     }
 
-    .status-pill {
+    .availability-badge {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      padding: 7px 15px;
+      padding: 7px 16px;
       border-radius: 999px;
-      background: rgba(15, 28, 53, 0.92);
+      background: rgba(13, 27, 52, 0.92);
       border: 1px solid rgba(56, 189, 248, 0.38);
       font-size: 12px;
       font-weight: 800;
       letter-spacing: 1.2px;
       color: #e2e8f0;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
-    .status-dot {
+    .availability-dot {
       width: 9px;
       height: 9px;
       border-radius: 50%;
       background: #10b981;
-      animation: pulseGreen 2s infinite;
+      animation: pulseDot 2s infinite;
     }
 
-    .full-hero h1 {
-      font-size: clamp(34px, 5.2vw, 60px);
+    .hero-banner h1 {
+      font-size: clamp(36px, 5.4vw, 62px);
       font-weight: 900;
-      line-height: 1.09;
+      line-height: 1.08;
       text-transform: uppercase;
       color: #ffffff;
       margin-bottom: 18px;
     }
 
-    .full-hero h1 span {
+    .hero-banner h1 span {
       color: #38bdf8;
     }
 
-    .full-hero p.lead {
-      font-size: 17px;
+    .hero-banner p.hero-desc {
+      font-size: 17.5px;
       color: #dbeafe;
-      max-width: 600px;
-      margin-bottom: 26px;
+      max-width: 620px;
+      margin-bottom: 28px;
     }
 
-    .hero-btns {
+    .hero-cta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 32px;
+      margin-bottom: 34px;
     }
 
-    .hero-stats {
+    .hero-metrics {
       display: grid;
       grid-template-columns: repeat(3, max-content);
-      gap: 34px;
+      gap: 36px;
       padding-top: 22px;
       border-top: 1px solid rgba(148, 163, 184, 0.25);
     }
 
-    .stat-box strong {
+    .metric-item strong {
       display: block;
-      font-size: 24px;
+      font-size: 25px;
       font-weight: 900;
       color: #38bdf8;
     }
 
-    .stat-box span {
+    .metric-item span {
       font-size: 13px;
       color: #cbd5e1;
     }
 
-    /* Feature Strip */
-    .feature-strip {
+    /* Capability Strip */
+    .capability-strip {
       border-bottom: 1px solid rgba(56, 189, 248, 0.16);
-      background: rgba(7, 16, 33, 0.9);
+      background: rgba(7, 16, 33, 0.92);
       padding: 18px 0;
     }
 
-    .strip-grid {
+    .capability-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 12px;
       text-align: center;
     }
 
-    .strip-item {
+    .capability-cell {
       padding: 8px 10px;
       font-weight: 700;
       font-size: 14px;
@@ -423,117 +435,135 @@
       border-right: 1px solid rgba(56, 189, 248, 0.15);
     }
 
-    .strip-item:last-child {
+    .capability-cell:last-child {
       border-right: none;
     }
 
-    /* Sections */
-    section.sec {
-      padding: 72px 0;
+    /* Page Sections */
+    section.page-sec {
+      padding: 78px 0;
     }
 
-    .sec-head {
+    .sec-header {
       text-align: center;
-      max-width: 720px;
-      margin: 0 auto 42px;
+      max-width: 740px;
+      margin: 0 auto 46px;
     }
 
-    .tag-label {
+    .eyebrow {
       display: inline-block;
       font-size: 13px;
       font-weight: 800;
-      letter-spacing: 1px;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
       color: #38bdf8;
       margin-bottom: 8px;
     }
 
-    .sec-head h2 {
+    .sec-header h2 {
       font-size: clamp(28px, 4vw, 44px);
       font-weight: 900;
       color: #ffffff;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    .sec-head p {
+    .sec-header p {
       color: #94a3b8;
-      font-size: 15px;
+      font-size: 15.5px;
     }
 
-    /* About & Full Photo Frame (my-photo.jpg) */
-    .about-grid {
+    /* About Section with my-photo.jpg (Full Photo) */
+    .about-layout {
       display: grid;
       grid-template-columns: 0.95fr 1.15fr;
-      gap: 44px;
+      gap: 46px;
       align-items: center;
     }
 
-    .full-photo-frame {
+    .portrait-outer {
       border-radius: 22px;
       padding: 10px;
-      background: linear-gradient(145deg, rgba(56, 189, 248, 0.42), rgba(13, 27, 50, 0.92));
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.45), rgba(13, 27, 50, 0.94));
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.58);
     }
 
-    .full-photo-box {
+    .portrait-inner {
       width: 100%;
       min-height: 360px;
-      max-height: 490px;
+      max-height: 500px;
       border-radius: 16px;
       background: #060e1d;
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      border: 1px solid rgba(56, 189, 248, 0.26);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
     }
 
-    #sanukFullPhoto {
+    #sanukPortraitImg {
       width: 100%;
       height: auto;
-      max-height: 490px;
+      max-height: 500px;
       object-fit: contain;
       display: block;
     }
 
-    .about-text h2 {
+    .about-copy h2 {
       font-size: clamp(28px, 3.8vw, 42px);
       font-weight: 900;
       color: #ffffff;
       margin-bottom: 14px;
     }
 
-    .about-text p {
+    .about-copy p {
       color: #cbd5e1;
       font-size: 16px;
-      margin-bottom: 22px;
+      margin-bottom: 16px;
     }
 
-    /* Services */
-    .srv-grid {
+    .about-highlights {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 20px 0 26px;
     }
 
-    .srv-card {
+    .highlight-chip {
       background: rgba(13, 27, 50, 0.85);
       border: 1px solid rgba(56, 189, 248, 0.22);
-      border-radius: 18px;
-      padding: 26px 20px;
-      text-align: center;
-      transition: transform 0.28s ease, border-color 0.28s ease;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #e2e8f0;
     }
 
-    .srv-card:hover {
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .service-box {
+      background: rgba(13, 27, 50, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 18px;
+      padding: 28px 22px;
+      text-align: center;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .service-box:hover {
       transform: translateY(-6px);
       border-color: #38bdf8;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45);
     }
 
-    .srv-ico {
-      width: 56px;
-      height: 56px;
-      margin: 0 auto 14px;
+    .service-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 16px;
       border-radius: 14px;
       background: rgba(14, 165, 233, 0.16);
       border: 1px solid rgba(56, 189, 248, 0.35);
@@ -543,27 +573,27 @@
       font-size: 24px;
     }
 
-    .srv-card h3 {
+    .service-box h3 {
       font-size: 18px;
       color: #ffffff;
       margin-bottom: 8px;
     }
 
-    .srv-card p {
+    .service-box p {
       font-size: 14px;
       color: #94a3b8;
     }
 
     /* Filter Pills */
-    .filter-bar {
+    .filter-tabs {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 32px;
+      margin-bottom: 34px;
     }
 
-    .f-btn {
+    .tab-pill {
       padding: 9px 18px;
       border-radius: 999px;
       background: #0d1b32;
@@ -575,20 +605,21 @@
       transition: all 0.22s ease;
     }
 
-    .f-btn.active, .f-btn:hover {
+    .tab-pill.is-active,
+    .tab-pill:hover {
       background: #0ea5e9;
       color: #ffffff;
       border-color: #38bdf8;
     }
 
-    /* Projects Grid (All 6 Live Demo Links) */
-    .proj-grid {
+    /* Projects Grid (6 Live Demos) */
+    .projects-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
     }
 
-    .proj-card {
+    .project-card {
       background: #0d1b32;
       border: 1.5px solid rgba(56, 189, 248, 0.24);
       border-radius: 18px;
@@ -596,34 +627,34 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
       transition: transform 0.28s ease, border-color 0.28s ease;
     }
 
-    .proj-card:hover {
+    .project-card:hover {
       transform: translateY(-7px);
       border-color: #38bdf8;
     }
 
-    .proj-img {
+    .project-media {
       position: relative;
       height: 215px;
       background: #060d1b;
       overflow: hidden;
     }
 
-    .proj-img img {
+    .project-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform 0.5s ease;
     }
 
-    .proj-card:hover .proj-img img {
+    .project-card:hover .project-media img {
       transform: scale(1.06);
     }
 
-    .proj-tag {
+    .project-badge {
       position: absolute;
       bottom: 12px;
       left: 12px;
@@ -635,11 +666,11 @@
       border-radius: 999px;
     }
 
-    .proj-live {
+    .project-live-flag {
       position: absolute;
       top: 12px;
       right: 12px;
-      background: rgba(4, 9, 20, 0.85);
+      background: rgba(4, 9, 20, 0.86);
       color: #34d399;
       border: 1px solid rgba(52, 211, 153, 0.45);
       font-size: 11px;
@@ -648,7 +679,7 @@
       border-radius: 999px;
     }
 
-    .proj-body {
+    .project-content {
       padding: 20px;
       flex: 1;
       display: flex;
@@ -656,19 +687,19 @@
       justify-content: space-between;
     }
 
-    .proj-body h3 {
+    .project-content h3 {
       font-size: 19px;
       color: #ffffff;
       margin-bottom: 8px;
     }
 
-    .proj-body p {
+    .project-content p {
       font-size: 14px;
       color: #94a3b8;
       margin-bottom: 12px;
     }
 
-    .proj-url {
+    .project-direct-url {
       font-size: 12px;
       color: #38bdf8;
       word-break: break-all;
@@ -676,13 +707,13 @@
       display: block;
     }
 
-    .proj-btns {
+    .project-actions {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .mini-btn {
+    .action-chip {
       padding: 9px 15px;
       border-radius: 999px;
       font-size: 13px;
@@ -690,134 +721,135 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .mini-live {
+    .chip-demo {
       background: rgba(14, 165, 233, 0.18);
       color: #38bdf8;
       border: 1px solid rgba(56, 189, 248, 0.45);
     }
 
-    .mini-live:hover {
+    .chip-demo:hover {
       background: #0ea5e9;
       color: #ffffff;
     }
 
-    .mini-wa {
+    .chip-wa {
       background: rgba(22, 163, 74, 0.2);
       color: #86efac;
       border: 1px solid rgba(34, 197, 94, 0.45);
     }
 
-    .mini-wa:hover {
+    .chip-wa:hover {
       background: #16a34a;
       color: #ffffff;
     }
 
-    /* Quick Links Bar for All 6 Individual Demos */
-    .quick-links-box {
-      margin-top: 34px;
+    /* Individual Links Directory */
+    .individual-links-panel {
+      margin-top: 38px;
       background: #0a162b;
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 18px;
-      padding: 22px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 20px;
+      padding: 24px;
     }
 
-    .quick-links-title {
+    .individual-links-heading {
       font-size: 14px;
       font-weight: 800;
       color: #38bdf8;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      margin-bottom: 14px;
+      letter-spacing: 0.9px;
+      margin-bottom: 16px;
     }
 
-    .quick-links-list {
+    .individual-links-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px 18px;
+      gap: 12px 18px;
     }
 
-    .quick-link-row {
+    .individual-link-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
+      gap: 12px;
+      padding: 12px 15px;
       background: #050c19;
-      border-radius: 10px;
-      border: 1px solid rgba(56, 189, 248, 0.16);
-      font-size: 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      font-size: 13.5px;
     }
 
-    .quick-link-row a {
+    .individual-link-item a {
       color: #38bdf8;
       font-weight: 700;
       word-break: break-all;
     }
 
-    .quick-link-row a:hover {
+    .individual-link-item a:hover {
       text-decoration: underline;
     }
 
     /* Customer Reviews */
-    .rev-grid {
+    .reviews-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 22px;
     }
 
-    .rev-card {
+    .review-box {
       background: #0d1b32;
       border: 1.5px solid rgba(56, 189, 248, 0.24);
       border-radius: 18px;
-      padding: 24px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      gap: 18px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48);
     }
 
-    .rev-stars {
+    .review-stars {
       color: #fbbf24;
       font-size: 15px;
       letter-spacing: 2px;
       margin-bottom: 10px;
     }
 
-    .rev-quote {
+    .review-text {
       font-size: 15px;
       color: #e2e8f0;
-      line-height: 1.65;
+      line-height: 1.66;
     }
 
-    .rev-author {
-      border-top: 1px solid rgba(148, 163, 184, 0.15);
+    .review-meta {
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
       padding-top: 12px;
     }
 
-    .rev-author strong {
+    .review-meta strong {
       display: block;
       font-size: 15px;
       color: #ffffff;
     }
 
-    .rev-author span {
-      font-size: 12px;
+    .review-meta span {
+      font-size: 12.5px;
       color: #38bdf8;
       font-weight: 600;
     }
 
-    /* Skills Pills */
-    .skills-box {
+    /* Skills */
+    .skills-wrap {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 12px;
     }
 
-    .skill-pill {
+    .skill-badge {
       background: #0d1b32;
       border: 1px solid rgba(56, 189, 248, 0.25);
       padding: 11px 20px;
@@ -827,14 +859,14 @@
       color: #f8fafc;
     }
 
-    /* Process Steps */
-    .proc-grid {
+    /* Process */
+    .process-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 18px;
     }
 
-    .proc-card {
+    .process-step {
       background: #0d1b32;
       border: 1px solid rgba(56, 189, 248, 0.22);
       border-radius: 16px;
@@ -844,7 +876,7 @@
       align-items: flex-start;
     }
 
-    .proc-num {
+    .step-circle {
       width: 36px;
       height: 36px;
       border-radius: 50%;
@@ -857,59 +889,59 @@
       flex-shrink: 0;
     }
 
-    .proc-card h3 {
+    .process-step h3 {
       font-size: 17px;
       color: #ffffff;
       margin-bottom: 4px;
     }
 
-    .proc-card p {
-      font-size: 13px;
+    .process-step p {
+      font-size: 13.5px;
       color: #94a3b8;
     }
 
-    /* CTA & WhatsApp Contact Form */
-    .cta-box {
+    /* CTA & Contact */
+    .cta-banner {
       background: linear-gradient(120deg, #0b2447, #0284c7, #091d3b);
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 22px;
-      padding: 36px 28px;
+      padding: 38px 30px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      margin-bottom: 42px;
+      margin-bottom: 44px;
     }
 
-    .cta-box h2 {
+    .cta-banner h2 {
       font-size: clamp(26px, 4vw, 40px);
       color: #ffffff;
       margin-bottom: 6px;
     }
 
-    .contact-panel {
+    .contact-card {
       background: #0d1b32;
       border: 1.5px solid rgba(56, 189, 248, 0.28);
       border-radius: 22px;
-      padding: 32px;
+      padding: 34px;
       display: grid;
       grid-template-columns: 0.95fr 1.15fr;
-      gap: 34px;
+      gap: 36px;
     }
 
-    .wa-form {
+    .inquiry-form {
       display: grid;
       gap: 14px;
     }
 
-    .form-two {
+    .form-row-two {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
     }
 
-    .inp-group label {
+    .field-group label {
       display: block;
       font-size: 13px;
       font-weight: 700;
@@ -917,7 +949,9 @@
       margin-bottom: 6px;
     }
 
-    .inp-group input, .inp-group select, .inp-group textarea {
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
       width: 100%;
       padding: 12px 14px;
       border-radius: 10px;
@@ -928,11 +962,11 @@
     }
 
     /* Floating WhatsApp Button */
-    .float-wa {
+    .floating-wa-btn {
       position: fixed;
       bottom: 22px;
       right: 22px;
-      z-index: 850;
+      z-index: 900;
       background: #16a34a;
       color: #ffffff;
       padding: 12px 18px;
@@ -946,15 +980,15 @@
     }
 
     /* Footer */
-    footer.site-foot {
+    footer.site-footer {
       background: #030711;
       border-top: 1px solid rgba(56, 189, 248, 0.18);
-      padding: 36px 0 24px;
+      padding: 38px 0 26px;
       color: #94a3b8;
       font-size: 14px;
     }
 
-    .foot-flex {
+    .footer-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -965,44 +999,44 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .foot-nav {
+    .footer-links {
       display: flex;
       flex-wrap: wrap;
       gap: 18px;
     }
 
-    .foot-nav a:hover {
+    .footer-links a:hover {
       color: #38bdf8;
     }
 
-    /* Mobile Responsive */
+    /* Responsive Breakpoints */
     @media (max-width: 1024px) {
-      .about-grid,
-      .contact-panel {
+      .about-layout,
+      .contact-card {
         grid-template-columns: 1fr;
       }
 
-      .srv-grid,
-      .proc-grid,
-      .rev-grid {
+      .services-grid,
+      .process-grid,
+      .reviews-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .proj-grid,
-      .quick-links-list {
+      .projects-grid,
+      .individual-links-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
     @media (max-width: 768px) {
-      .burger-btn {
+      .mobile-toggle {
         display: flex;
       }
 
-      nav.menu-list {
+      nav.top-nav {
         display: none;
         position: absolute;
-        top: 76px;
+        top: 78px;
         left: 0;
         right: 0;
         background: #071021;
@@ -1013,29 +1047,30 @@
         gap: 14px;
       }
 
-      nav.menu-list.open {
+      nav.top-nav.is-open {
         display: flex;
       }
 
-      .hero-stats {
+      .hero-metrics,
+      .about-highlights {
         grid-template-columns: 1fr;
         gap: 14px;
       }
 
-      .strip-grid {
+      .capability-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .strip-item {
+      .capability-cell {
         border-right: none;
       }
 
-      .srv-grid,
-      .proj-grid,
-      .proc-grid,
-      .rev-grid,
-      .quick-links-list,
-      .form-two {
+      .services-grid,
+      .projects-grid,
+      .process-grid,
+      .reviews-grid,
+      .individual-links-grid,
+      .form-row-two {
         grid-template-columns: 1fr;
       }
     }
@@ -1045,42 +1080,42 @@
 
   <div id="topProgress"></div>
 
-  <!-- SITE OPEN NOTICE CARD (REPLACEMENT SITE MESSAGE) -->
-  <aside class="welcome-notice" id="welcomeNotice" role="status" aria-live="polite">
-    <div class="notice-top">
-      <span class="notice-badge">✦ Interim Edition</span>
-      <button type="button" class="notice-close" id="closeNoticeBtn" aria-label="Close notice">✕</button>
+  <!-- SITE OPEN FLOATING NOTICE MESSAGE -->
+  <aside class="open-notice-card" id="openNoticeCard" role="status" aria-live="polite">
+    <div class="notice-bar">
+      <span class="notice-tag">✦ Interim Replacement</span>
+      <button type="button" class="notice-close-btn" id="closeOpenNotice" aria-label="Close message">✕</button>
     </div>
-    <p class="notice-msg">
+    <p class="notice-copy">
       නිවැරදිම වෙබ්සයිට් එක තාම develop වෙන ගමන් තියෙන හින්දා ආදේශකයක් ලෙස මෙය භාවිතා කරයි.
     </p>
-    <div class="notice-foot">
-      <span>SANUK VORTIX Studio</span>
-      <a href="#projects" class="notice-link" id="noticeJumpDemos">View 6 Demos →</a>
+    <div class="notice-bottom">
+      <span>SANUK VORTIX Showcase</span>
+      <a href="#projects" class="notice-action" id="jumpFromNotice">Explore Demos →</a>
     </div>
   </aside>
 
   <!-- HEADER -->
-  <header class="site-nav">
-    <div class="wrap nav-row">
-      <a href="#home" class="logo-box">
-        <div class="logo-badge">SV</div>
-        <div class="logo-text">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#home" class="brand-mark">
+        <div class="brand-monogram">SV</div>
+        <div class="brand-titles">
           <strong>SANUK</strong>
           <span>VORTIX</span>
         </div>
       </a>
 
-      <button type="button" class="burger-btn" id="burgerBtn" aria-label="Menu">☰</button>
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">☰</button>
 
-      <nav class="menu-list" id="menuList">
-        <a href="#home" class="nav-item">Home</a>
-        <a href="#about" class="nav-item">About</a>
-        <a href="#services" class="nav-item">Services</a>
-        <a href="#projects" class="nav-item">Projects (6)</a>
-        <a href="#reviews" class="nav-item">Reviews</a>
-        <a href="#process" class="nav-item">Process</a>
-        <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20to%20start%20a%20website%20project!" target="_blank" rel="noopener" class="btn btn-blue" style="padding: 10px 18px; font-size: 14px;">
+      <nav class="top-nav" id="topNav">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#projects" class="nav-link">Projects (6)</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+        <a href="#process" class="nav-link">Process</a>
+        <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20to%20start%20a%20website%20project!" target="_blank" rel="noopener" class="btn btn-sky" style="padding: 10px 18px; font-size: 14px;">
           Let's Talk →
         </a>
       </nav>
@@ -1088,17 +1123,17 @@
   </header>
 
   <!-- FULL-WIDTH HERO SECTION -->
-  <section class="full-hero anim-up" id="home">
+  <section class="hero-banner rise-anim" id="home">
     <img
       src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&amp;fit=crop&amp;w=1600&amp;q=85"
-      alt="Full width web design and development studio display"
-      class="full-hero-bg"
+      alt="Full width web design and development studio screen"
+      class="hero-banner-img"
     />
-    <div class="full-hero-overlay">
+    <div class="hero-banner-scrim">
       <div class="wrap">
-        <div class="hero-content">
-          <div class="status-pill">
-            <span class="status-dot"></span>
+        <div class="hero-copy-block">
+          <div class="availability-badge">
+            <span class="availability-dot"></span>
             <span>AVAILABLE FOR PROJECTS</span>
           </div>
 
@@ -1106,27 +1141,27 @@
             I DESIGN &amp; BUILD DIGITAL EXPERIENCES THAT <span>GROW</span> BUSINESSES.
           </h1>
 
-          <p class="lead">
-            Modern, responsive, and high-performance websites crafted by <strong>Sanuk Dilneth</strong> under <strong>SANUK VORTIX</strong> to make your brand stand out and attract real clients.
+          <p class="hero-desc">
+            Modern, responsive, and high-performance websites crafted by <strong>Sanuk Dilneth</strong> under <strong>SANUK VORTIX</strong> to help brands stand out across mobile, tablet, and desktop screens.
           </p>
 
-          <div class="hero-btns">
-            <a href="#projects" class="btn btn-blue">Explore 6 Live Demos →</a>
-            <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20let%27s%20talk%20about%20a%20website!" target="_blank" rel="noopener" class="btn btn-dark">
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn btn-sky">View All 6 Demos →</a>
+            <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20let%27s%20talk%20about%20a%20website!" target="_blank" rel="noopener" class="btn btn-glass">
               💬 Let's Talk on WhatsApp
             </a>
           </div>
 
-          <div class="hero-stats">
-            <div class="stat-box">
+          <div class="hero-metrics">
+            <div class="metric-item">
               <strong>6 Live</strong>
               <span>Working Demo Sites</span>
             </div>
-            <div class="stat-box">
+            <div class="metric-item">
               <strong>100%</strong>
-              <span>Mobile &amp; Desktop Ready</span>
+              <span>Responsive Layouts</span>
             </div>
-            <div class="stat-box">
+            <div class="metric-item">
               <strong>WhatsApp</strong>
               <span>+94 70 230 5538</span>
             </div>
@@ -1136,236 +1171,248 @@
     </div>
   </section>
 
-  <!-- FEATURE STRIP -->
-  <div class="feature-strip">
-    <div class="wrap strip-grid">
-      <div class="strip-item">🌐 WordPress</div>
-      <div class="strip-item">🧩 Elementor</div>
-      <div class="strip-item">🎨 UI / UX Design</div>
-      <div class="strip-item">📱 Responsive Design</div>
-      <div class="strip-item">⚡ High Performance</div>
+  <!-- CAPABILITY STRIP -->
+  <div class="capability-strip">
+    <div class="wrap capability-grid">
+      <div class="capability-cell">🌐 WordPress</div>
+      <div class="capability-cell">🧩 Elementor</div>
+      <div class="capability-cell">🎨 UI / UX Design</div>
+      <div class="capability-cell">📱 Responsive Design</div>
+      <div class="capability-cell">⚡ Fast Performance</div>
     </div>
   </div>
 
-  <!-- ABOUT (FULL PHOTO FROM GITHUB REPO: my-photo.jpg) -->
-  <section class="sec" id="about">
-    <div class="wrap about-grid">
-      <div class="full-photo-frame">
-        <div class="full-photo-box">
-          <img id="sanukFullPhoto" src="my-photo.jpg?v=1" alt="Sanuk Dilneth" />
+  <!-- ABOUT SECTION WITH FULL PHOTO (my-photo.jpg) -->
+  <section class="page-sec" id="about">
+    <div class="wrap about-layout">
+      <div class="portrait-outer">
+        <div class="portrait-inner">
+          <img id="sanukPortraitImg" src="my-photo.jpg?v=1" alt="Sanuk Dilneth Portrait" />
         </div>
       </div>
 
-      <div class="about-text">
-        <span class="tag-label">About Me</span>
+      <div class="about-copy">
+        <span class="eyebrow">About Me</span>
         <h2>Turning Ideas Into Digital <span style="color:#38bdf8;">Experiences</span></h2>
         <p>
-          Hi, I'm <strong>Sanuk Dilneth</strong>. I'm a Freelance Web Designer &amp; Developer who turns business ideas into modern, fast, and interactive websites for tourism, restaurants, salons, schools, and computer stores.
+          Hi, I'm <strong>Sanuk Dilneth</strong>. I design and build modern, clean, and responsive websites for tourism, restaurants, salons, schools, and computer businesses.
         </p>
+        <p>
+          Every layout is structured for clarity, visual polish, and smooth navigation so visitors can explore services and get in touch effortlessly.
+        </p>
+
+        <div class="about-highlights">
+          <div class="highlight-chip">✦ Tailored Business Layouts</div>
+          <div class="highlight-chip">✦ Mobile-First Structure</div>
+          <div class="highlight-chip">✦ Clean Visual Hierarchy</div>
+          <div class="highlight-chip">✦ Direct WhatsApp Inquiries</div>
+        </div>
+
         <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <a href="#projects" class="btn btn-dark">See All 6 Live Demos →</a>
-          <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20to%20know%20more%20about%20your%20work." target="_blank" rel="noopener" class="btn btn-blue">Message Sanuk</a>
+          <a href="#projects" class="btn btn-glass">Explore Live Demos →</a>
+          <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20to%20know%20more%20about%20your%20work." target="_blank" rel="noopener" class="btn btn-sky">Message Sanuk</a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- SERVICES -->
-  <section class="sec" id="services">
+  <section class="page-sec" id="services">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="tag-label">My Services</span>
+      <div class="sec-header">
+        <span class="eyebrow">My Services</span>
         <h2>What I Do <span style="color:#38bdf8;">Best</span></h2>
+        <p>Focused web design and front-end solutions built around your brand goals.</p>
       </div>
 
-      <div class="srv-grid">
-        <div class="srv-card">
-          <div class="srv-ico">🌐</div>
+      <div class="services-grid">
+        <div class="service-box">
+          <div class="service-icon">🌐</div>
           <h3>Business Websites</h3>
-          <p>Grow your business online with a clean, trustworthy, high-converting website.</p>
+          <p>Present your brand, services, and story with a trustworthy online presence.</p>
         </div>
-        <div class="srv-card">
-          <div class="srv-ico">💼</div>
+        <div class="service-box">
+          <div class="service-icon">💼</div>
           <h3>Portfolio Websites</h3>
-          <p>Present your brand, services, and work with a sharp dark-mode design.</p>
+          <p>Showcase projects, demos, and creative work in a clean dark interface.</p>
         </div>
-        <div class="srv-card">
-          <div class="srv-ico">🚀</div>
+        <div class="service-box">
+          <div class="service-icon">🚀</div>
           <h3>Landing Pages</h3>
-          <p>Turn visitors into customers with clear sections and WhatsApp leads.</p>
+          <p>Highlight offers and guide visitors smoothly toward direct contact.</p>
         </div>
-        <div class="srv-card">
-          <div class="srv-ico">🔄</div>
+        <div class="service-box">
+          <div class="service-icon">🔄</div>
           <h3>Website Redesign</h3>
-          <p>Upgrade old websites with modern animations and mobile responsiveness.</p>
+          <p>Refresh outdated pages with modern spacing, typography, and responsiveness.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ALL 6 LIVE DEMO PROJECTS (INDIVIDUAL CARDS + DIRECT LINK LIST) -->
-  <section class="sec" id="projects">
+  <!-- PROJECTS (ALL 6 LIVE DEMOS + INDIVIDUAL LINKS) -->
+  <section class="page-sec" id="projects">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="tag-label">My Work</span>
-        <h2>Featured <span style="color:#38bdf8;">Projects</span> (6 Individual Demos)</h2>
-        <p>Each demo has its own direct link below. Open any live demo or order a similar build via WhatsApp.</p>
+      <div class="sec-header">
+        <span class="eyebrow">My Work</span>
+        <h2>Featured <span style="color:#38bdf8;">Projects</span> (6 Live Demos)</h2>
+        <p>Browse all 6 demo sites below or open each individual link directly.</p>
       </div>
 
-      <div class="filter-bar">
-        <button type="button" class="f-btn active" data-filter="all">All (6)</button>
-        <button type="button" class="f-btn" data-filter="food-travel">Tourism &amp; Restaurant (3)</button>
-        <button type="button" class="f-btn" data-filter="edu-salon">Salon &amp; School (2)</button>
-        <button type="button" class="f-btn" data-filter="pc">Computer Shop (1)</button>
+      <div class="filter-tabs">
+        <button type="button" class="tab-pill is-active" data-filter="all">All (6)</button>
+        <button type="button" class="tab-pill" data-filter="food-travel">Tourism &amp; Restaurant (3)</button>
+        <button type="button" class="tab-pill" data-filter="edu-salon">Salon &amp; School (2)</button>
+        <button type="button" class="tab-pill" data-filter="pc">Computer Shop (1)</button>
       </div>
 
-      <div class="proj-grid">
+      <div class="projects-grid">
         <!-- 1. Tourism -->
-        <div class="proj-card" data-cat="food-travel">
-          <div class="proj-img">
+        <div class="project-card" data-cat="food-travel">
+          <div class="project-media">
             <img src="https://images.unsplash.com/photo-1588598198321-9735fd52455b?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Sri Lanka Tourism Destination" />
-            <span class="proj-live">● LIVE</span>
-            <span class="proj-tag">Tourism Website</span>
+            <span class="project-live-flag">● LIVE</span>
+            <span class="project-badge">Tourism Website</span>
           </div>
-          <div class="proj-body">
+          <div class="project-content">
             <div>
               <h3>1. Tourism Demo</h3>
               <p>Sri Lanka travel packages, destination showcase, and tour inquiry layout.</p>
-              <a href="https://sanukvortix-gif.github.io/Tourism-demo/" target="_blank" rel="noopener" class="proj-url">https://sanukvortix-gif.github.io/Tourism-demo/</a>
+              <a href="https://sanukvortix-gif.github.io/Tourism-demo/" target="_blank" rel="noopener" class="project-direct-url">https://sanukvortix-gif.github.io/Tourism-demo/</a>
             </div>
-            <div class="proj-btns">
-              <a href="https://sanukvortix-gif.github.io/Tourism-demo/" target="_blank" rel="noopener" class="mini-btn mini-live">Open Demo ↗</a>
-              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20Tourism-demo!" target="_blank" rel="noopener" class="mini-btn mini-wa">WhatsApp</a>
+            <div class="project-actions">
+              <a href="https://sanukvortix-gif.github.io/Tourism-demo/" target="_blank" rel="noopener" class="action-chip chip-demo">Open Demo ↗</a>
+              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20Tourism-demo!" target="_blank" rel="noopener" class="action-chip chip-wa">WhatsApp</a>
             </div>
           </div>
         </div>
 
         <!-- 2. Restaurant-Demo -->
-        <div class="proj-card" data-cat="food-travel">
-          <div class="proj-img">
+        <div class="project-card" data-cat="food-travel">
+          <div class="project-media">
             <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Restaurant Fine Dining Dish" />
-            <span class="proj-live">● LIVE</span>
-            <span class="proj-tag">Restaurant Website</span>
+            <span class="project-live-flag">● LIVE</span>
+            <span class="project-badge">Restaurant Website</span>
           </div>
-          <div class="proj-body">
+          <div class="project-content">
             <div>
               <h3>2. Restaurant Demo</h3>
-              <p>Restaurant menu presentation, signature dishes, and reservation layout.</p>
-              <a href="https://sanukvortix-gif.github.io/Restaurant-Demo/" target="_blank" rel="noopener" class="proj-url">https://sanukvortix-gif.github.io/Restaurant-Demo/</a>
+              <p>Restaurant menu highlights, dining showcase, and booking layout.</p>
+              <a href="https://sanukvortix-gif.github.io/Restaurant-Demo/" target="_blank" rel="noopener" class="project-direct-url">https://sanukvortix-gif.github.io/Restaurant-Demo/</a>
             </div>
-            <div class="proj-btns">
-              <a href="https://sanukvortix-gif.github.io/Restaurant-Demo/" target="_blank" rel="noopener" class="mini-btn mini-live">Open Demo ↗</a>
-              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20Restaurant-Demo!" target="_blank" rel="noopener" class="mini-btn mini-wa">WhatsApp</a>
+            <div class="project-actions">
+              <a href="https://sanukvortix-gif.github.io/Restaurant-Demo/" target="_blank" rel="noopener" class="action-chip chip-demo">Open Demo ↗</a>
+              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20Restaurant-Demo!" target="_blank" rel="noopener" class="action-chip chip-wa">WhatsApp</a>
             </div>
           </div>
         </div>
 
         <!-- 3. Salon-Demo -->
-        <div class="proj-card" data-cat="edu-salon">
-          <div class="proj-img">
+        <div class="project-card" data-cat="edu-salon">
+          <div class="project-media">
             <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Beauty and Hair Salon" />
-            <span class="proj-live">● LIVE</span>
-            <span class="proj-tag">Salon Website</span>
+            <span class="project-live-flag">● LIVE</span>
+            <span class="project-badge">Salon Website</span>
           </div>
-          <div class="proj-body">
+          <div class="project-content">
             <div>
               <h3>3. Salon Demo</h3>
-              <p>Beauty &amp; hair salon services, styling showcase, and booking flow.</p>
-              <a href="https://sanukvortix-gif.github.io/Salon-Demo/" target="_blank" rel="noopener" class="proj-url">https://sanukvortix-gif.github.io/Salon-Demo/</a>
+              <p>Beauty and hair salon services, styling showcase, and appointment layout.</p>
+              <a href="https://sanukvortix-gif.github.io/Salon-Demo/" target="_blank" rel="noopener" class="project-direct-url">https://sanukvortix-gif.github.io/Salon-Demo/</a>
             </div>
-            <div class="proj-btns">
-              <a href="https://sanukvortix-gif.github.io/Salon-Demo/" target="_blank" rel="noopener" class="mini-btn mini-live">Open Demo ↗</a>
-              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20Salon-Demo!" target="_blank" rel="noopener" class="mini-btn mini-wa">WhatsApp</a>
+            <div class="project-actions">
+              <a href="https://sanukvortix-gif.github.io/Salon-Demo/" target="_blank" rel="noopener" class="action-chip chip-demo">Open Demo ↗</a>
+              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20Salon-Demo!" target="_blank" rel="noopener" class="action-chip chip-wa">WhatsApp</a>
             </div>
           </div>
         </div>
 
         <!-- 4. RestaurantDemo -->
-        <div class="proj-card" data-cat="food-travel">
-          <div class="proj-img">
+        <div class="project-card" data-cat="food-travel">
+          <div class="project-media">
             <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Cafe and Dining Specials" />
-            <span class="proj-live">● LIVE</span>
-            <span class="proj-tag">Cafe &amp; Dining</span>
+            <span class="project-live-flag">● LIVE</span>
+            <span class="project-badge">Cafe &amp; Dining</span>
           </div>
-          <div class="proj-body">
+          <div class="project-content">
             <div>
               <h3>4. RestaurantDemo Edition</h3>
-              <p>Modern dining &amp; cafe landing page with specials and quick inquiries.</p>
-              <a href="https://sanukvortix-gif.github.io/RestaurantDemo/" target="_blank" rel="noopener" class="proj-url">https://sanukvortix-gif.github.io/RestaurantDemo/</a>
+              <p>Modern dining and cafe showcase featuring dishes, specials, and inquiries.</p>
+              <a href="https://sanukvortix-gif.github.io/RestaurantDemo/" target="_blank" rel="noopener" class="project-direct-url">https://sanukvortix-gif.github.io/RestaurantDemo/</a>
             </div>
-            <div class="proj-btns">
-              <a href="https://sanukvortix-gif.github.io/RestaurantDemo/" target="_blank" rel="noopener" class="mini-btn mini-live">Open Demo ↗</a>
-              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20RestaurantDemo!" target="_blank" rel="noopener" class="mini-btn mini-wa">WhatsApp</a>
+            <div class="project-actions">
+              <a href="https://sanukvortix-gif.github.io/RestaurantDemo/" target="_blank" rel="noopener" class="action-chip chip-demo">Open Demo ↗</a>
+              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20RestaurantDemo!" target="_blank" rel="noopener" class="action-chip chip-wa">WhatsApp</a>
             </div>
           </div>
         </div>
 
         <!-- 5. Schooldemo -->
-        <div class="proj-card" data-cat="edu-salon">
-          <div class="proj-img">
+        <div class="project-card" data-cat="edu-salon">
+          <div class="project-media">
             <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="School Campus Building" />
-            <span class="proj-live">● LIVE</span>
-            <span class="proj-tag">School Portal</span>
+            <span class="project-live-flag">● LIVE</span>
+            <span class="project-badge">School Portal</span>
           </div>
-          <div class="proj-body">
+          <div class="project-content">
             <div>
               <h3>5. School Demo</h3>
-              <p>School website layout with admissions, academic sections, news, and events.</p>
-              <a href="https://sanukvortix-gif.github.io/Schooldemo/" target="_blank" rel="noopener" class="proj-url">https://sanukvortix-gif.github.io/Schooldemo/</a>
+              <p>School website layout with admissions info, academics, news, and events.</p>
+              <a href="https://sanukvortix-gif.github.io/Schooldemo/" target="_blank" rel="noopener" class="project-direct-url">https://sanukvortix-gif.github.io/Schooldemo/</a>
             </div>
-            <div class="proj-btns">
-              <a href="https://sanukvortix-gif.github.io/Schooldemo/" target="_blank" rel="noopener" class="mini-btn mini-live">Open Demo ↗</a>
-              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20Schooldemo!" target="_blank" rel="noopener" class="mini-btn mini-wa">WhatsApp</a>
+            <div class="project-actions">
+              <a href="https://sanukvortix-gif.github.io/Schooldemo/" target="_blank" rel="noopener" class="action-chip chip-demo">Open Demo ↗</a>
+              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20Schooldemo!" target="_blank" rel="noopener" class="action-chip chip-wa">WhatsApp</a>
             </div>
           </div>
         </div>
 
         <!-- 6. Computershop-demo -->
-        <div class="proj-card" data-cat="pc">
-          <div class="proj-img">
+        <div class="project-card" data-cat="pc">
+          <div class="project-media">
             <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Computer Shop PC Hardware" />
-            <span class="proj-live">● LIVE</span>
-            <span class="proj-tag">Computer Shop</span>
+            <span class="project-live-flag">● LIVE</span>
+            <span class="project-badge">Computer Shop</span>
           </div>
-          <div class="proj-body">
+          <div class="project-content">
             <div>
               <h3>6. Computer Shop Demo</h3>
-              <p>PC parts showcase, build layouts, and hardware selection interface.</p>
-              <a href="https://sanukvortix-gif.github.io/Computershop-demo/" target="_blank" rel="noopener" class="proj-url">https://sanukvortix-gif.github.io/Computershop-demo/</a>
+              <p>PC hardware showcase, build packages, and component selection layout.</p>
+              <a href="https://sanukvortix-gif.github.io/Computershop-demo/" target="_blank" rel="noopener" class="project-direct-url">https://sanukvortix-gif.github.io/Computershop-demo/</a>
             </div>
-            <div class="proj-btns">
-              <a href="https://sanukvortix-gif.github.io/Computershop-demo/" target="_blank" rel="noopener" class="mini-btn mini-live">Open Demo ↗</a>
-              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20Computershop-demo!" target="_blank" rel="noopener" class="mini-btn mini-wa">WhatsApp</a>
+            <div class="project-actions">
+              <a href="https://sanukvortix-gif.github.io/Computershop-demo/" target="_blank" rel="noopener" class="action-chip chip-demo">Open Demo ↗</a>
+              <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20want%20a%20site%20like%20Computershop-demo!" target="_blank" rel="noopener" class="action-chip chip-wa">WhatsApp</a>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Individual Direct Link Directory -->
-      <div class="quick-links-box">
-        <div class="quick-links-title">Direct Links — One by One</div>
-        <div class="quick-links-list">
-          <div class="quick-link-row">
+      <!-- One-by-One Direct Links Box -->
+      <div class="individual-links-panel">
+        <div class="individual-links-heading">All 6 Demo Links — One by One</div>
+        <div class="individual-links-grid">
+          <div class="individual-link-item">
             <strong>Tourism Demo</strong>
             <a href="https://sanukvortix-gif.github.io/Tourism-demo/" target="_blank" rel="noopener">Tourism-demo ↗</a>
           </div>
-          <div class="quick-link-row">
+          <div class="individual-link-item">
             <strong>Restaurant Demo</strong>
             <a href="https://sanukvortix-gif.github.io/Restaurant-Demo/" target="_blank" rel="noopener">Restaurant-Demo ↗</a>
           </div>
-          <div class="quick-link-row">
+          <div class="individual-link-item">
             <strong>Salon Demo</strong>
             <a href="https://sanukvortix-gif.github.io/Salon-Demo/" target="_blank" rel="noopener">Salon-Demo ↗</a>
           </div>
-          <div class="quick-link-row">
+          <div class="individual-link-item">
             <strong>Cafe &amp; Dining Demo</strong>
             <a href="https://sanukvortix-gif.github.io/RestaurantDemo/" target="_blank" rel="noopener">RestaurantDemo ↗</a>
           </div>
-          <div class="quick-link-row">
+          <div class="individual-link-item">
             <strong>School Demo</strong>
             <a href="https://sanukvortix-gif.github.io/Schooldemo/" target="_blank" rel="noopener">Schooldemo ↗</a>
           </div>
-          <div class="quick-link-row">
+          <div class="individual-link-item">
             <strong>Computer Shop Demo</strong>
             <a href="https://sanukvortix-gif.github.io/Computershop-demo/" target="_blank" rel="noopener">Computershop-demo ↗</a>
           </div>
@@ -1375,49 +1422,49 @@
   </section>
 
   <!-- CUSTOMER REVIEWS -->
-  <section class="sec" id="reviews">
+  <section class="page-sec" id="reviews">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="tag-label">Client Feedback</span>
+      <div class="sec-header">
+        <span class="eyebrow">Client Feedback</span>
         <h2>Customer <span style="color:#38bdf8;">Reviews</span></h2>
-        <p>What clients say about working with Sanuk Dilneth &amp; SANUK VORTIX.</p>
+        <p>Thoughts and feedback shared on layouts and collaboration with SANUK VORTIX.</p>
       </div>
 
-      <div class="rev-grid">
-        <div class="rev-card">
+      <div class="reviews-grid">
+        <div class="review-box">
           <div>
-            <div class="rev-stars">★★★★★</div>
-            <p class="rev-quote">
-              "Sanuk understood our travel and hospitality concept quickly and created a clean, mobile-friendly layout that showcases our packages clearly."
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">
+              "Clean layout and fast communication. Our tour highlights and destination visuals look great across both phone and desktop screens."
             </p>
           </div>
-          <div class="rev-author">
+          <div class="review-meta">
             <strong>Kavindu Silva</strong>
             <span>Ceylon Horizon Tours</span>
           </div>
         </div>
 
-        <div class="rev-card">
+        <div class="review-box">
           <div>
-            <div class="rev-stars">★★★★★</div>
-            <p class="rev-quote">
-              "The visual presentation for our dining and cafe menu looks sharp on both phones and laptops, making it easy for guests to reach us."
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">
+              "The menu sections and food imagery are well organized, making it easy for guests to browse dishes and reach out."
             </p>
           </div>
-          <div class="rev-author">
+          <div class="review-meta">
             <strong>Nethmi Perera</strong>
             <span>Harbor Table Kitchen</span>
           </div>
         </div>
 
-        <div class="rev-card">
+        <div class="review-box">
           <div>
-            <div class="rev-stars">★★★★★</div>
-            <p class="rev-quote">
-              "Great attention to layout, smooth sections, and fast communication on WhatsApp throughout the design process."
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">
+              "Smooth layout structure, clear call-to-action flow, and helpful updates whenever revisions were requested."
             </p>
           </div>
-          <div class="rev-author">
+          <div class="review-meta">
             <strong>Dinesh Fernando</strong>
             <span>Vortex PC &amp; Hardware</span>
           </div>
@@ -1427,47 +1474,47 @@
   </section>
 
   <!-- SKILLS -->
-  <section class="sec" id="skills">
+  <section class="page-sec" id="skills">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="tag-label">Tech Stack</span>
+      <div class="sec-header">
+        <span class="eyebrow">Tech Stack</span>
         <h2>My <span style="color:#38bdf8;">Skills &amp; Tools</span></h2>
       </div>
-      <div class="skills-box">
-        <div class="skill-pill">🌐 WordPress</div>
-        <div class="skill-pill">🧩 Elementor</div>
-        <div class="skill-pill">🎨 Figma</div>
-        <div class="skill-pill">🧡 HTML5</div>
-        <div class="skill-pill">💙 CSS3</div>
-        <div class="skill-pill">⚡ JavaScript</div>
-        <div class="skill-pill">📈 SEO Basics</div>
-        <div class="skill-pill">🚀 Web Performance</div>
+      <div class="skills-wrap">
+        <div class="skill-badge">🌐 WordPress</div>
+        <div class="skill-badge">🧩 Elementor</div>
+        <div class="skill-badge">🎨 Figma</div>
+        <div class="skill-badge">🧡 HTML5</div>
+        <div class="skill-badge">💙 CSS3</div>
+        <div class="skill-badge">⚡ JavaScript</div>
+        <div class="skill-badge">📈 SEO Basics</div>
+        <div class="skill-badge">🚀 Web Performance</div>
       </div>
     </div>
   </section>
 
   <!-- PROCESS -->
-  <section class="sec" id="process">
+  <section class="page-sec" id="process">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="tag-label">My Process</span>
+      <div class="sec-header">
+        <span class="eyebrow">My Process</span>
         <h2>How I <span style="color:#38bdf8;">Work</span></h2>
       </div>
-      <div class="proc-grid">
-        <div class="proc-card">
-          <div class="proc-num">1</div>
+      <div class="process-grid">
+        <div class="process-step">
+          <div class="step-circle">1</div>
           <div><h3>Discover</h3><p>Understand your needs and goals.</p></div>
         </div>
-        <div class="proc-card">
-          <div class="proc-num">2</div>
+        <div class="process-step">
+          <div class="step-circle">2</div>
           <div><h3>Plan &amp; Design</h3><p>Create a modern design just for you.</p></div>
         </div>
-        <div class="proc-card">
-          <div class="proc-num">3</div>
+        <div class="process-step">
+          <div class="step-circle">3</div>
           <div><h3>Develop</h3><p>Turn the design into a fast &amp; responsive site.</p></div>
         </div>
-        <div class="proc-card">
-          <div class="proc-num">4</div>
+        <div class="process-step">
+          <div class="step-circle">4</div>
           <div><h3>Launch</h3><p>Go live and grow your business.</p></div>
         </div>
       </div>
@@ -1475,21 +1522,21 @@
   </section>
 
   <!-- CTA + CONTACT -->
-  <section class="sec" id="contact">
+  <section class="page-sec" id="contact">
     <div class="wrap">
-      <div class="cta-box">
+      <div class="cta-banner">
         <div>
           <h2>Have a Project in Mind?</h2>
           <p style="color:rgba(255,255,255,0.92);">Let's discuss your idea and turn it into reality. <em>Dream it. Let's build it!</em></p>
         </div>
-        <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20have%20a%20project%20in%20mind!" target="_blank" rel="noopener" class="btn btn-dark">
+        <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20have%20a%20project%20in%20mind!" target="_blank" rel="noopener" class="btn btn-glass">
           Start a Conversation →
         </a>
       </div>
 
-      <div class="contact-panel">
+      <div class="contact-card">
         <div>
-          <span class="tag-label">Direct Contact</span>
+          <span class="eyebrow">Direct Contact</span>
           <h2 style="font-size:32px; color:#ffffff; margin-bottom:12px;">Message <span style="color:#38bdf8;">Sanuk</span></h2>
           <p style="color:#cbd5e1; margin-bottom:18px;">
             Send your project details directly to WhatsApp <strong>+94 70 230 5538</strong>.
@@ -1497,21 +1544,21 @@
           <p style="color:#38bdf8; font-weight:700;">WhatsApp: https://wa.me/94702305538</p>
         </div>
 
-        <form class="wa-form" id="waForm">
-          <div class="form-two">
-            <div class="inp-group">
-              <label for="fName">Your Name</label>
-              <input type="text" id="fName" placeholder="Your name" required />
+        <form class="inquiry-form" id="inquiryForm">
+          <div class="form-row-two">
+            <div class="field-group">
+              <label for="clientName">Your Name</label>
+              <input type="text" id="clientName" placeholder="Your name" required />
             </div>
-            <div class="inp-group">
-              <label for="fPhone">Your Phone / Business</label>
-              <input type="text" id="fPhone" placeholder="Business or phone" required />
+            <div class="field-group">
+              <label for="clientPhone">Your Phone / Business</label>
+              <input type="text" id="clientPhone" placeholder="Business or phone" required />
             </div>
           </div>
 
-          <div class="inp-group">
-            <label for="fDemo">Reference Demo (Optional)</label>
-            <select id="fDemo">
+          <div class="field-group">
+            <label for="refDemo">Reference Demo (Optional)</label>
+            <select id="refDemo">
               <option value="Custom Website">Custom Website</option>
               <option value="Tourism-demo">Tourism-demo</option>
               <option value="Restaurant-Demo">Restaurant-Demo</option>
@@ -1522,12 +1569,12 @@
             </select>
           </div>
 
-          <div class="inp-group">
-            <label for="fDetails">Project Details</label>
-            <textarea id="fDetails" rows="3" placeholder="Tell me what you want to build..." required></textarea>
+          <div class="field-group">
+            <label for="projectNote">Project Details</label>
+            <textarea id="projectNote" rows="3" placeholder="Tell me what you want to build..." required></textarea>
           </div>
 
-          <button type="submit" class="btn btn-wa" style="width:100%;">
+          <button type="submit" class="btn btn-emerald" style="width:100%;">
             Send to WhatsApp (+94 70 230 5538) →
           </button>
         </form>
@@ -1536,23 +1583,23 @@
   </section>
 
   <!-- FLOATING WHATSAPP -->
-  <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20visited%20SANUK%20VORTIX!" target="_blank" rel="noopener" class="float-wa">
+  <a href="https://wa.me/94702305538?text=Hi%20Sanuk%2C%20I%20visited%20SANUK%20VORTIX!" target="_blank" rel="noopener" class="floating-wa-btn">
     💬 WhatsApp
   </a>
 
   <!-- FOOTER -->
-  <footer class="site-foot">
+  <footer class="site-footer">
     <div class="wrap">
-      <div class="foot-flex">
-        <div class="logo-box">
-          <div class="logo-badge">SV</div>
-          <div class="logo-text">
+      <div class="footer-top">
+        <div class="brand-mark">
+          <div class="brand-monogram">SV</div>
+          <div class="brand-titles">
             <strong>SANUK VORTIX</strong>
             <span style="font-size:11px;">DESIGN. DEVELOP. GROW.</span>
           </div>
         </div>
 
-        <div class="foot-nav">
+        <div class="footer-links">
           <a href="#home">Home</a>
           <a href="#about">About</a>
           <a href="#services">Services</a>
@@ -1570,33 +1617,38 @@
   </footer>
 
   <script>
-    // 0. Profile photo loader using my-photo.jpg (only Sanuk updates via GitHub repo)
-    const PHOTO_VERSION = "1"; // Change to "2", "3" whenever you replace my-photo.jpg on GitHub
-    const sanukFullPhoto = document.getElementById("sanukFullPhoto");
-    sanukFullPhoto.src = "my-photo.jpg?v=" + PHOTO_VERSION;
+    // 0. Full portrait loader using my-photo.jpg (only Sanuk updates via GitHub repo)
+    const MY_PHOTO_VERSION = "1"; // Change to "2", "3" whenever you replace my-photo.jpg on GitHub
+    const sanukPortraitImg = document.getElementById("sanukPortraitImg");
+    if (sanukPortraitImg) {
+      sanukPortraitImg.src = "my-photo.jpg?v=" + MY_PHOTO_VERSION;
+    }
 
-    // Welcome / Replacement message on site open
-    const welcomeNotice = document.getElementById("welcomeNotice");
-    const closeNoticeBtn = document.getElementById("closeNoticeBtn");
-    const noticeJumpDemos = document.getElementById("noticeJumpDemos");
+    // Site-open notice card behavior
+    const openNoticeCard = document.getElementById("openNoticeCard");
+    const closeOpenNotice = document.getElementById("closeOpenNotice");
+    const jumpFromNotice = document.getElementById("jumpFromNotice");
 
-    closeNoticeBtn.addEventListener("click", function () {
-      welcomeNotice.classList.add("hidden");
-    });
+    if (closeOpenNotice && openNoticeCard) {
+      closeOpenNotice.addEventListener("click", function () {
+        openNoticeCard.classList.add("is-hidden");
+      });
+    }
 
-    noticeJumpDemos.addEventListener("click", function () {
-      welcomeNotice.classList.add("hidden");
-    });
+    if (jumpFromNotice && openNoticeCard) {
+      jumpFromNotice.addEventListener("click", function () {
+        openNoticeCard.classList.add("is-hidden");
+      });
+    }
 
-    // Auto-hide softly after 9 seconds if untouched
     setTimeout(function () {
-      if (welcomeNotice && !welcomeNotice.classList.contains("hidden")) {
-        welcomeNotice.classList.add("hidden");
+      if (openNoticeCard && !openNoticeCard.classList.contains("is-hidden")) {
+        openNoticeCard.classList.add("is-hidden");
       }
-    }, 9000);
+    }, 10000);
 
-    // Fallback SVG if an image fails to load
-    const fallbackSvg =
+    // Fallback SVG if an external image fails to load
+    const fallbackGraphic =
       "data:image/svg+xml;charset=UTF-8," +
       encodeURIComponent(
         '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">' +
@@ -1606,65 +1658,71 @@
         '</svg>'
       );
 
-    document.querySelectorAll("img").forEach(function (img) {
-      img.addEventListener("error", function () {
-        if (!this.dataset.errDone) {
-          this.dataset.errDone = "1";
-          this.src = fallbackSvg;
+    document.querySelectorAll("img").forEach(function (imgEl) {
+      imgEl.addEventListener("error", function () {
+        if (!this.dataset.fallbackApplied) {
+          this.dataset.fallbackApplied = "1";
+          this.src = fallbackGraphic;
         }
       });
     });
 
-    // 1. Progress bar
+    // 1. Scroll progress bar
     const topProgress = document.getElementById("topProgress");
     window.addEventListener("scroll", function () {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      const p = h > 0 ? (window.scrollY / h) * 100 : 0;
-      topProgress.style.width = p + "%";
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      topProgress.style.width = pct + "%";
     });
 
-    // 2. Mobile menu
-    const burgerBtn = document.getElementById("burgerBtn");
-    const menuList = document.getElementById("menuList");
-    burgerBtn.addEventListener("click", function () {
-      menuList.classList.toggle("open");
-    });
-    menuList.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        menuList.classList.remove("open");
+    // 2. Mobile navigation drawer
+    const mobileToggle = document.getElementById("mobileToggle");
+    const topNav = document.getElementById("topNav");
+    if (mobileToggle && topNav) {
+      mobileToggle.addEventListener("click", function () {
+        topNav.classList.toggle("is-open");
       });
-    });
+      topNav.querySelectorAll("a").forEach(function (navItem) {
+        navItem.addEventListener("click", function () {
+          topNav.classList.remove("is-open");
+        });
+      });
+    }
 
-    // 3. Project filter
-    const fBtns = document.querySelectorAll(".f-btn");
-    const projCards = document.querySelectorAll(".proj-card");
-    fBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        fBtns.forEach(function (b) { b.classList.remove("active"); });
-        btn.classList.add("active");
-        const filter = btn.getAttribute("data-filter");
-        projCards.forEach(function (card) {
-          const cat = card.getAttribute("data-cat");
-          card.style.display = (filter === "all" || cat === filter) ? "flex" : "none";
+    // 3. Project filter tabs
+    const tabPills = document.querySelectorAll(".tab-pill");
+    const projectCards = document.querySelectorAll(".project-card");
+    tabPills.forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        tabPills.forEach(function (p) { p.classList.remove("is-active"); });
+        pill.classList.add("is-active");
+        const selectedCat = pill.getAttribute("data-filter");
+        projectCards.forEach(function (card) {
+          const cardCat = card.getAttribute("data-cat");
+          card.style.display = (selectedCat === "all" || cardCat === selectedCat) ? "flex" : "none";
         });
       });
     });
 
-    // 4. Form -> WhatsApp
-    document.getElementById("waForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const n = document.getElementById("fName").value.trim();
-      const p = document.getElementById("fPhone").value.trim();
-      const d = document.getElementById("fDemo").value;
-      const t = document.getElementById("fDetails").value.trim();
+    // 4. WhatsApp contact form submission
+    const inquiryForm = document.getElementById("inquiryForm");
+    if (inquiryForm) {
+      inquiryForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        const nameVal = document.getElementById("clientName").value.trim();
+        const phoneVal = document.getElementById("clientPhone").value.trim();
+        const demoVal = document.getElementById("refDemo").value;
+        const noteVal = document.getElementById("projectNote").value.trim();
 
-      const text = "Hi Sanuk! New Inquiry:%0AName: " + encodeURIComponent(n) +
-        "%0ABusiness/Phone: " + encodeURIComponent(p) +
-        "%0AReference: " + encodeURIComponent(d) +
-        "%0ADetails: " + encodeURIComponent(t);
+        const waMsg =
+          "Hi Sanuk! New Inquiry:%0AName: " + encodeURIComponent(nameVal) +
+          "%0ABusiness/Phone: " + encodeURIComponent(phoneVal) +
+          "%0AReference: " + encodeURIComponent(demoVal) +
+          "%0ADetails: " + encodeURIComponent(noteVal);
 
-      window.open("https://wa.me/94702305538?text=" + text, "_blank", "noopener");
-    });
+        window.open("https://wa.me/94702305538?text=" + waMsg, "_blank", "noopener");
+      });
+    }
   </script>
 </body>
 </html>
